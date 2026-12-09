@@ -1,2 +1,2 @@
-# civilisationresearchparadigm
-https://maxramsahoye.github.io/civilisationresearchparadigm/
+# civilisationresearch.paradigm
+https://maxramsahoye.github.io/civilisationresearch.paradigm/
