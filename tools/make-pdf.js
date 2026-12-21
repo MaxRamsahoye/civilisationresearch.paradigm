@@ -46,8 +46,11 @@ const CSS = `
      subtitle in semibold ET Bembo */
   .author { margin: 0 0 18pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; color: #8c8c8c; }
   .author a { color: inherit; }
-  /* (the hover note after the author's name is for the page alone) */
-  .hover-note { display: none; }
+  /* the hover note after the author's name: its asterisk kept, its text a
+     small line beneath, as the page's note box cannot be shown */
+  .hover-note-mark { margin-left: 1pt; font-size: 0.8em; vertical-align: super; line-height: 0; color: #167e49; }
+  .hover-note-text { display: block; margin-top: 4pt; font-size: 8pt; color: #8c8c8c; }
+  .hover-note-text::before { content: '*'; color: #167e49; }
   h1 { margin: 0 0 14pt; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 29pt; line-height: 1.08; }
   h1 .title-line { display: block; white-space: nowrap; }
   .subtitle { margin: 0; font-weight: 600; font-size: 14.5pt; line-height: 1.3; }
