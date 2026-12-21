@@ -1335,6 +1335,7 @@
 
     /* headings link to themselves; menu and heading links land with room above */
     .article-body section:not(#overview),
+    .article-body h2[id],
     .article-body h3[id] {
       scroll-margin-top: 72px;
     }
@@ -1940,7 +1941,7 @@
       font-family: 'IBM Plex Sans', sans-serif;
       font-size: 14px;
       letter-spacing: 0.01em;
-      color: var(--muted);
+      color: var(--link-blue);
       margin: 0 0 10px;
     }
 
@@ -1949,6 +1950,22 @@
     .article-header .article-author {
       position: relative;
       top: -28px;
+    }
+
+    /* the status higher again, clear of the author */
+    .article-header .article-status {
+      top: -64px;
+    }
+
+    @media (max-width: 600px) {
+      .article-header .article-status {
+        top: -40px;
+      }
+    }
+
+    /* (its link in the same green) */
+    html .article-header .article-status a.author-link {
+      color: inherit;
     }
 
     /* author, title and subtitle on the left; sitemap on the right */
@@ -2650,7 +2667,7 @@
 
           <div class="article-body">
             <section id="overview">
-              <button class="next-screen next-screen-overview" type="button" data-target="structure" aria-label="Continue to the next section">
+              <button class="next-screen next-screen-overview" type="button" data-target="supplement" aria-label="Continue to the next section">
                 <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
                 <polygon points="14,19.469 21.031,8.531 14,11.813 6.969,8.531"/>
               </svg>
@@ -2665,14 +2682,14 @@
               <p>My goal with this document is to give a conceptual structure to the paradigm of Civilisation Research and set out a preliminary research agenda: to be undertaken outside of and beyond CRI &ndash; across a wider (<a href="https://blog.p2pfoundation.net/what-the-p2p-foundation-is-about-shifting-from-generative-adversarial-networks-to-generative-cooperative-networks/#:~:text=A%20GCN%20(generative%20cooperative%20network)%20generates%20more%20sophisticated%20means%20of%20understanding%20and%20supporting%20each%20other%3B%20based%20on%20the%20capacity%20to%20nurture.%20E.g.%20a%20peaceful%20society%20generating%20harmonious%20networks%20of%20unified%20groups%20aligned%20around%20common%20needs%20and%20goals%2C%20and%20all%20that%20comes%20with%20these." target="_blank" rel="noopener">generative cooperative</a>) research network. Essentially this document serves an onboarding function (assembling everything in one place) for those who are new to this extremely large-scale and complex domain of thought.</p>
             </section>
 
-            <section id="structure" class="in-band band-alt">
-              <h2><a class="heading-link" href="#structure">Structure</a></h2>
-
-              <p>In my conceptual model of civilisation research, it is subdivided into nine frames: three <em>civilisational</em>&ndash;, three <em>meta</em>&ndash; and three <em>macro</em>&ndash;. These latter clusters inform and are conceptually subordinate to the Civilisational framework. I set out each of these in the sections below.</p>
-
-              <h2 id="supplement"><a class="heading-link" href="#supplement">Supplement</a></h2>
+            <section id="supplement" class="in-band band-alt">
+              <h2><a class="heading-link" href="#supplement">Supplement</a></h2>
 
               <p>This document is supplemented by <a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-map" target="_blank" rel="noopener"><em>The Civilisational Map</em></a>: a conceptual adaptive system for a complex adaptive world-system. It maps the concepts needed to understand civilisation &ndash; its mechanics, design, transition and alignment &ndash; across the civilisation research paradigm and landscape in hundreds of linked entries, and serves as a glossary for the terms used throughout.</p>
+
+              <h2 id="structure"><a class="heading-link" href="#structure">Structure</a></h2>
+
+              <p>In my conceptual model of civilisation research, it is subdivided into nine frames: three <em>civilisational</em>&ndash;, three <em>meta</em>&ndash; and three <em>macro</em>&ndash;. These latter clusters inform and are conceptually subordinate to the Civilisational framework. I set out each of these in the sections below.</p>
             </section>
 
             <section id="contents" class="in-band" data-toc="off">
