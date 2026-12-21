@@ -2729,7 +2729,7 @@
             <section id="new-context" class="in-band band-alt">
               <h2><a class="heading-link" href="#new-context">New Context</a></h2>
 
-              <p>Since starting this project, I have come across <a href="https://clea.research.vub.be/michel-bauwens" target="_blank" rel="noopener">Michel Bauwens</a> &ndash; founder of the P2P Foundation and Commons Transition, as well as a research affiliate of CRI &ndash; employing the term <a href="https://deepnoetics.substack.com/p/civilisational-analysis-and-the-great" target="_blank" rel="noopener"><em>civilisational analysis</em></a>, derived from the twin traditions of macrohistory and world-systems analysis.</p>
+              <p>Since starting this project, I have come across <a href="https://clea.research.vub.be/michel-bauwens" target="_blank" rel="noopener">Michel Bauwens</a> &ndash; founder of the P2P Foundation and Commons Transition, as well as a research affiliate of CRI &ndash; employing the term <a href="https://deepnoetics.substack.com/p/civilisational-analysis-and-the-great" target="_blank" rel="noopener"><em>civilisational analysis</em></a><a class="sidenote-ref" id="ref-5" href="#note-5" aria-label="Note 5"></a><span class="sidenote" id="note-5" role="note"><a class="sidenote-label" href="#ref-5" aria-label="Back to note 5 in the text"></a>&lsquo;Civilizational Analysis. We have been studying and reading the various macro-historians, such as Oswald Spengler, Arnold Toynbee, and many others like Sorokin and Quigley; the world-systems analysis literature, think Fernand Braudel or Immanuel Wallerstein, and today perhaps Peter Turchin; but also what is now called Big History, and is attempting to find a common evolutionary ground to the evolving world of matter, life, and human culture.&rsquo; From the founding post of Bauwens&rsquo;s Substack, <a href="https://4thgenerationcivilization.substack.com/p/towards-a-fourth-generation-civilization" target="_blank" rel="noopener"><em>Towards a Fourth Generation Civilization</em></a>.</span>, derived from the twin traditions of macrohistory and world-systems analysis.</p>
 
               <h2 id="supplement"><a class="heading-link" href="#supplement">Supplementary Wiki</a></h2>
 
@@ -3450,7 +3450,13 @@
               blk.items.forEach(function (p) { p.y = blk.start + run; run += p.h + GAP; });
             });
           });
-          pairs.forEach(function (p) { p.note.style.top = Math.round(p.y) + 'px'; });
+          // (a note inside a positioned section, such as a band, is placed
+          // within that section: its offset from the column is taken off)
+          pairs.forEach(function (p) {
+            var frame = p.note.offsetParent;
+            var shift = frame && frame !== column ? frame.getBoundingClientRect().top - base : 0;
+            p.note.style.top = Math.round(p.y - shift) + 'px';
+          });
           show();
         }
         function settle(blk) {
