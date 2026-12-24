@@ -1979,37 +1979,40 @@
       text-decoration-color: currentColor;
     }
 
-    /* above the author: the paper's status, with a link to its notes on AI
-       use on The Civilisational Papers */
+    /* on the author line, after the name: the paper's status, with a link
+       to its notes on AI use on The Civilisational Papers */
     .article-status {
       font-family: 'IBM Plex Sans', sans-serif;
       font-size: 14px;
       letter-spacing: 0.01em;
       color: var(--link-blue);
-      margin: 0 0 10px;
     }
 
-    /* the status and the author sit higher above the title, leaving it where it was */
-    .article-header .article-status,
+    .article-status-sep {
+      color: var(--muted);
+    }
+
+    /* the author line sits higher above the title, leaving it where it was
+       (its top margin keeps the room the status took on a line of its own) */
     .article-header .article-author {
       position: relative;
       top: -28px;
+      margin-top: 28px;
     }
 
-    /* the status higher again, clear of the author */
-    .article-header .article-status {
-      top: -64px;
-    }
-
-    @media (max-width: 600px) {
-      .article-header .article-status {
-        top: -40px;
-      }
-    }
-
-    /* (its link in the same green) */
+    /* (its link in the same green, and underlined) */
     html .article-header .article-status a.author-link {
       color: inherit;
+      text-decoration-color: currentColor;
+    }
+
+    /* the line as wide as the title, so that it keeps to one line where
+       there is room */
+    @media (min-width: 1181px) {
+      .article-header .article-author {
+        max-width: none;
+        white-space: nowrap;
+      }
     }
 
     /* author, title and subtitle on the left; sitemap on the right */
@@ -2698,8 +2701,7 @@
       <main class="main-area">
         <article>
           <div class="article-header">
-            <p class="article-status">Work-in-Progress &ndash; Currently AI-assisted (see notes on AI use <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/ai-use/" target="_blank" rel="noopener">here</a>)</p>
-            <p class="article-author">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a><span class="hover-note" tabindex="0" role="note" aria-label="Note: Max and this site are not affiliated with CRI in any capacity"><span class="hover-note-mark" aria-hidden="true">*</span><span class="hover-note-text" aria-hidden="true">Max and this site are not affiliated with CRI in any capacity</span></span></p>
+            <p class="article-author">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a><span class="hover-note" tabindex="0" role="note" aria-label="Note: Max and this site are not affiliated with CRI in any capacity"><span class="hover-note-mark" aria-hidden="true">*</span><span class="hover-note-text" aria-hidden="true">Max and this site are not affiliated with CRI in any capacity</span></span><span class="article-status-sep" aria-hidden="true"> &middot; </span><span class="article-status">Work-in-Progress &ndash; Currently AI-assisted (see notes on AI use <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/ai-use/" target="_blank" rel="noopener">here</a>)</span></p>
             <h1 class="article-title"><a class="heading-link title-top" href="#"><span class="title-line">The Civilisation Research Paradigm</span></a></h1>
             <p class="article-subtitle">Across civilisational <em>mechanics</em> &ndash; functioning at the macro-scale &ndash; <em>design</em> &ndash; ideal high-level principles &ndash; and <em>transition</em> &ndash; theory of world-systems change.</p>
             <button class="next-screen" type="button" data-target="overview" aria-label="Continue to the overview">
