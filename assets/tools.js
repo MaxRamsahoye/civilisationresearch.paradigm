@@ -72,7 +72,7 @@
 
   (function () {
     var base = new URL('../', script.src);
-    var pages = [['Article', ''], ['Readings', 'readings/']];
+    var pages = [['Article', ''], ['Readings', 'readings/'], ['Companion', 'https://maxramsahoye.github.io/civilisationtheory.map/']];
     // (pages that count as one of the menu's sections)
     var sectionOf = {};
     var nav = document.createElement('nav');
