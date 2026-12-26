@@ -87,7 +87,7 @@ const CSS = `
   .band-page #contents a { text-decoration: none; }
   .band-page #contents .live-list.contents-after { columns: 1; margin-top: 8pt; }
   /* a little smaller than the article's text, so that the Overview keeps to its page */
-  .band-page { font-size: 11pt; line-height: 1.34; }
+  .band-page { font-size: 10.8pt; line-height: 1.32; }
   .band-page h2 { font-size: 17pt; }
   .band-page section + section { margin-top: 12pt; }
   .band-page h2 { margin-top: 0; }
@@ -100,7 +100,7 @@ const CSS = `
      a band across it, and what follows sits below it rather than centred */
   .band-page:has(> section.band-alt:first-child) { justify-content: flex-start; }
   .band-page > section.band-alt:first-child { margin-top: -24mm; padding-top: 30mm; padding-bottom: 20mm; }
-  .band-page section.band-alt + section { margin-top: 16pt; }
+  .band-page section.band-alt + section { margin-top: 12pt; }
   /* the article proper starts on a page of its own */
   .article-start { break-before: page; }
   .article-start > h2:first-child { margin-top: 0; }
