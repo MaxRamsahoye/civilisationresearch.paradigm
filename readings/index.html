@@ -259,7 +259,7 @@
         <p class="rl-epigraph">&lsquo;Books are the carriers of civilization&rsquo;<cite>Barbara W. Tuchman</cite></p>
         <h1 class="page-title"><a class="heading-link title-top" href="#">Civilisational: Reading List</a></h1>
         <p class="page-intro">An entry into the civilisation research paradigm</p>
-        <p class="rl-count">58 readings in 9 sections</p>
+        <p class="rl-count">58 readings across 9 sections</p>
         <ul class="rl-contents" aria-label="Sections">
           <li><a href="#civilisational-mechanics">Civilisational Mechanics</a> <span class="rl-n">(7)</span></li>
           <li><a href="#civilisation-design">Civilisation Design</a> <span class="rl-n">(11)</span></li>
@@ -652,7 +652,7 @@
         var link = document.querySelector('.rl-contents a[href="#' + sec.id + '"]');
         var c = link && link.parentNode.querySelector('.rl-n'); if (c) c.textContent = '(' + n + ')';
       });
-      var t = document.querySelector('.rl-count'); if (t) t.textContent = total + ' readings in ' + secs.length + ' sections';
+      var t = document.querySelector('.rl-count'); if (t) t.textContent = total + ' readings across ' + secs.length + ' sections';
     })();
   </script>
   <script src="../assets/site.js?v=86389e7f" data-base="../"></script>
