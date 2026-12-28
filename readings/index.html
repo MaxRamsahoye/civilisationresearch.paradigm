@@ -124,7 +124,6 @@
       list-style: none;
       display: grid;
       grid-template-rows: repeat(4, auto);
-      grid-auto-flow: column;
       justify-content: start;
       column-gap: 48px;
       font-family: 'IBM Plex Sans', sans-serif;
@@ -135,10 +134,15 @@
     .rl-contents li::before { content: '\2014\00a0\00a0'; }
     .rl-contents a { color: inherit; text-decoration: none; }
     .rl-contents a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .rl-contents li:nth-child(-n+4) { grid-column: 1; }   /* the four Civilisational sections */
+    .rl-contents li:nth-child(n+5):nth-child(-n+7) { grid-column: 2; }   /* the three meta- sections */
+    .rl-contents li:nth-child(n+8) { grid-column: 3; }   /* the two macro- sections and CRI */
+    .rl-contents li:nth-child(4n+1) { grid-row: 1; } .rl-contents li:nth-child(2), .rl-contents li:nth-child(6), .rl-contents li:nth-child(9) { grid-row: 2; } .rl-contents li:nth-child(3), .rl-contents li:nth-child(7), .rl-contents li:nth-child(10) { grid-row: 3; } .rl-contents li:nth-child(4) { grid-row: 4; }
     .rl-contents .rl-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
     @media (max-width: 760px) {
-      .rl-contents { grid-template-rows: none; grid-auto-flow: row; }
-      .rl-contents li:nth-child(4), .rl-contents li:nth-child(8) { margin-bottom: 18px; }
+      .rl-contents { grid-template-rows: none; }
+      .rl-contents li { grid-column: 1 !important; grid-row: auto !important; }
+      .rl-contents li:nth-child(4), .rl-contents li:nth-child(7) { margin-bottom: 18px; }
     }
 
     .rl-main {
@@ -260,7 +264,7 @@
         <p class="rl-epigraph">&lsquo;Books are the carriers of civilization&rsquo;<cite>Barbara W. Tuchman</cite></p>
         <h1 class="page-title"><a class="heading-link title-top" href="#">Civilisational: Reading List</a></h1>
         <p class="page-intro">An entry into the civilisation research paradigm</p>
-        <p class="rl-count">58 readings across 9 sections</p>
+        <p class="rl-count">59 readings across 10 sections</p>
         <ul class="rl-contents" aria-label="Sections">
           <li><a href="#civilisational-mechanics">Civilisational Mechanics</a> <span class="rl-n">(7)</span></li>
           <li><a href="#civilisation-design">Civilisation Design</a> <span class="rl-n">(11)</span></li>
@@ -268,6 +272,7 @@
           <li><a href="#civilisational-alignment">Civilisational Alignment</a> <span class="rl-n">(4)</span></li>
           <li><a href="#the-metacrisis">The Metacrisis</a> <span class="rl-n">(3)</span></li>
           <li><a href="#metamodernism">Metamodernism</a> <span class="rl-n">(4)</span></li>
+          <li><a href="#metatheory">Metatheory</a> <span class="rl-n">(1)</span></li>
           <li><a href="#macrostrategy">Macrostrategy</a> <span class="rl-n">(3)</span></li>
           <li><a href="#macroeconomics">Macroeconomics</a> <span class="rl-n">(7)</span></li>
           <li><a href="#cri-research-articles">CRI Research Articles</a> <span class="rl-n">(14)</span></li>
@@ -466,6 +471,17 @@
           <li class="rl-entry">
             <a class="rl-title" href="https://news.lifeitself.org/p/from-polycrisis-to-metacrisis-a-short" target="_blank" rel="noopener">From Polycrisis to Metacrisis: A Short Introduction</a>
             <span class="rl-meta">Rufus Pollock and Rosie Bell &middot; Life Itself Sensemaking Studio (2025)</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rl-section" id="metatheory">
+        <h2><a class="heading-link" href="#metatheory">Metatheory</a></h2>
+        <p class="rl-note">Theories of theories: integrative frameworks that relate and combine many approaches to the metacrisis.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://appliedmetatheory.org/mapping-ecology-integrative-approaches-addressing-metacrisis/" target="_blank" rel="noopener">Mapping an Ecology of Integrative Approaches to Addressing the Metacrisis</a>
+            <span class="rl-meta">Institute for Applied Metatheory (2025)</span>
           </li>
         </ul>
       </section>
