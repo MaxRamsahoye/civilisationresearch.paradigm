@@ -132,6 +132,7 @@
     .rl-contents li::before { content: '\2014\00a0\00a0'; }
     .rl-contents a { color: inherit; text-decoration: none; }
     .rl-contents a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .rl-contents .rl-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
     @media (max-width: 700px) {
       .rl-contents { columns: 2; }
     }
@@ -260,15 +261,15 @@
         <p class="page-intro">An entry into the civilisation research paradigm</p>
         <p class="rl-count">58 readings in 9 sections</p>
         <ul class="rl-contents" aria-label="Sections">
-          <li><a href="#civilisational-mechanics">Civilisational Mechanics</a></li>
-          <li><a href="#civilisation-design">Civilisation Design</a></li>
-          <li><a href="#civilisational-transition">Civilisational Transition</a></li>
-          <li><a href="#civilisational-alignment">Civilisational Alignment</a></li>
-          <li><a href="#the-metacrisis">The Metacrisis</a></li>
-          <li><a href="#metamodernism">Metamodernism</a></li>
-          <li><a href="#macrostrategy">Macrostrategy</a></li>
-          <li><a href="#macroeconomics">Macroeconomics</a></li>
-          <li><a href="#cri-research-articles">CRI Research Articles</a></li>
+          <li><a href="#civilisational-mechanics">Civilisational Mechanics</a> <span class="rl-n">(7)</span></li>
+          <li><a href="#civilisation-design">Civilisation Design</a> <span class="rl-n">(11)</span></li>
+          <li><a href="#civilisational-transition">Civilisational Transition</a> <span class="rl-n">(5)</span></li>
+          <li><a href="#civilisational-alignment">Civilisational Alignment</a> <span class="rl-n">(4)</span></li>
+          <li><a href="#the-metacrisis">The Metacrisis</a> <span class="rl-n">(3)</span></li>
+          <li><a href="#metamodernism">Metamodernism</a> <span class="rl-n">(4)</span></li>
+          <li><a href="#macrostrategy">Macrostrategy</a> <span class="rl-n">(3)</span></li>
+          <li><a href="#macroeconomics">Macroeconomics</a> <span class="rl-n">(7)</span></li>
+          <li><a href="#cri-research-articles">CRI Research Articles</a> <span class="rl-n">(14)</span></li>
         </ul>
       </div>
     </div>
@@ -642,6 +643,18 @@
     })();
   </script>
 
+  <script>
+    // each section's count in the contents, and the total, from the readings themselves
+    (function () {
+      var total = 0, secs = document.querySelectorAll('.rl-section');
+      secs.forEach(function (sec) {
+        var n = sec.querySelectorAll('a.rl-title').length; total += n;
+        var link = document.querySelector('.rl-contents a[href="#' + sec.id + '"]');
+        var c = link && link.parentNode.querySelector('.rl-n'); if (c) c.textContent = '(' + n + ')';
+      });
+      var t = document.querySelector('.rl-count'); if (t) t.textContent = total + ' readings in ' + secs.length + ' sections';
+    })();
+  </script>
   <script src="../assets/site.js?v=86389e7f" data-base="../"></script>
   <script src="../assets/tools.js?v=b9fef1ba"></script>
 </body>
