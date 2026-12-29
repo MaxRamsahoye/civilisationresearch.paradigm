@@ -2000,6 +2000,44 @@
       margin-top: 28px;
     }
 
+    /* the status as two icons, each naming itself in a box below on hover
+       (or tap, or focus): work in progress, and AI-assisted, which links to
+       the notes on AI use */
+    .status-icon {
+      position: relative;
+      display: inline-block;
+      margin-right: 10px;
+      vertical-align: -3px;
+      color: var(--link-blue);
+      cursor: help;
+      outline: none;
+    }
+
+    a.status-icon {
+      cursor: pointer;
+    }
+
+    .status-icon svg {
+      display: block;
+      width: 17px;
+      height: 17px;
+    }
+
+    .article-header .status-icon .hover-note-text {
+      left: -10px;
+      max-width: none;
+      white-space: nowrap;
+      font-family: 'IBM Plex Sans', sans-serif;
+      letter-spacing: 0;
+    }
+
+    .status-icon:hover .hover-note-text,
+    .status-icon:focus .hover-note-text {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.2s ease;
+    }
+
     /* (its link in the same green, and underlined) */
     html .article-header .article-status a.author-link {
       color: inherit;
@@ -2868,7 +2906,7 @@
       <main class="main-area">
         <article>
           <div class="article-header">
-            <p class="article-author">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a><span class="hover-note" tabindex="0" role="note" aria-label="Note: Max and this site are not affiliated with CRI in any capacity"><span class="hover-note-mark" aria-hidden="true">*</span><span class="hover-note-text" aria-hidden="true">Max and this site are not affiliated with CRI in any capacity</span></span><span class="article-status-sep" aria-hidden="true"> &middot; </span><span class="article-status">Work-in-Progress &ndash; Currently AI-assisted (see notes on AI use <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/ai-use/" target="_blank" rel="noopener">here</a>)</span></p>
+            <p class="article-author">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a><span class="hover-note" tabindex="0" role="note" aria-label="Note: Max and this site are not affiliated with CRI in any capacity"><span class="hover-note-mark" aria-hidden="true">*</span><span class="hover-note-text" aria-hidden="true">Max and this site are not affiliated with CRI in any capacity</span></span><span class="article-status-sep" aria-hidden="true"> &middot; </span><span class="article-status"><span class="status-icon" tabindex="0" role="img" aria-label="Work-in-Progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg><span class="hover-note-text" aria-hidden="true">Work-in-Progress</span></span><a class="status-icon" href="https://maxramsahoye.github.io/civilisational.papers/ai-use/" target="_blank" rel="noopener" aria-label="Currently AI-assisted: see the notes on AI use"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z"/><path d="M19 2.5v3.5M17.25 4.25h3.5" stroke-linecap="round"/></svg><span class="hover-note-text" aria-hidden="true">Currently AI-assisted &ndash; see notes on AI use</span></a></span></p>
             <h1 class="article-title"><a class="heading-link title-top" href="#"><span class="title-line">The Civilisation Research Paradigm</span></a></h1>
             <p class="article-subtitle">Across civilisational <em>mechanics</em> &ndash; functioning at the macro-scale &ndash; <em>design</em> &ndash; ideal high-level principles &ndash; and <em>transition</em> &ndash; theory of world-systems change.</p>
             <button class="next-screen" type="button" data-target="overview" aria-label="Continue to the overview">
