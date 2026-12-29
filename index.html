@@ -2055,6 +2055,14 @@
       transition: opacity 0.2s ease;
     }
 
+    /* (on a phone each box opens from the start of the author line, and wraps if
+       it must: from its tag, near the right edge, it ran past the screen and
+       made the page wider than it) */
+    @media (max-width: 600px) {
+      .article-header .article-status .status-icon { position: static; }
+      .article-header .status-icon .hover-note-text { left: 0; max-width: 100%; white-space: normal; }
+    }
+
     /* (its link in the same green, and underlined) */
     html .article-header .article-status a.author-link {
       color: inherit;
