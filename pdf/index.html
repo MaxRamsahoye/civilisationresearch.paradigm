@@ -41,7 +41,7 @@
       // the band colour (b): midnight green by default, or sepia, midnight blue or black
       var band = localStorage.getItem('crp.bandColour') || 'green';
       if (band === 'purple') band = 'green';
-      if (band === 'green' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+      if (band !== 'black' && band !== 'white') band = 'green'; document.documentElement.classList.add('band-' + band);
     } catch (e) {}
   </script>
   <title>PDF — Civilisational Paradigm</title>
@@ -303,6 +303,14 @@
       .pv-zoom { display: none !important; }
       .pv-pages { padding: 24px 12px 80px; gap: 16px; }
       .pv-page { width: 100%; }
+    }
+  </style>
+  <style>
+    /* the white band (b): the light band, in white */
+    html.band-white:not([data-theme]) {
+      --inverse-bg: #ffffff !important;
+      --band-bg: #ffffff !important;
+      --inverse-bg-alt: #f2f2f2 !important;
     }
   </style>
 </head>
