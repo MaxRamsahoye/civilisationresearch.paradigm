@@ -417,9 +417,9 @@
       var list = document.querySelector('.pv-pages'), count = document.querySelector('.pv-count');
       if (!window.pdfjsLib) { list.innerHTML = '<p class="pv-note">The viewer could not load. <a href="' + URL_ + '">Open the PDF directly.</a></p>'; return; }
       pdfjsLib.GlobalWorkerOptions.workerSrc = '../assets/pdfjs/pdf.worker.min.js';
-      // (the browser's own PDF viewer's steps, as percentages of the page at
-      // its actual size: A4, 794px wide)
-      var ZOOMS = [25, 33, 50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300, 400, 500], z = 6, pdf, pages = [], drawn = new Map();
+      // (the browser's own PDF viewer's steps from 75% to 175%, as
+      // percentages of the page at its actual size: A4, 794px wide)
+      var ZOOMS = [75, 80, 90, 100, 110, 125, 150, 175], z = 2, pdf, pages = [], drawn = new Map();
       // (the zoom as a percentage of the page at its actual size: A4, 794px wide)
       var pct = document.querySelector('.pv-pct');
       function setWidth() {
