@@ -80,22 +80,26 @@ extra = """
       color: var(--muted);
     }
     .th-source a { color: inherit; text-underline-offset: 3px; }
-    /* the quadrant diagram: four cells, a hairline cross between them, and
+    /* the quadrant diagram: four cells, a hairline cross between them (no frame), and
        civilisation theory in a circle where they meet */
     .th-quad {
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1px;
-      margin: 40px 0 16px;
+      /* wider than the text column, centred on it */
+      --quad-w: min(1000px, 100vw - 48px);
+      width: var(--quad-w);
+      box-sizing: border-box;
+      margin: 48px 0 16px calc(50% - var(--quad-w) / 2);
+      /* (only the cross between the cells: no outer lines) */
       background: color-mix(in srgb, var(--link-blue) 55%, transparent);
-      border: 1px solid color-mix(in srgb, var(--link-blue) 55%, transparent);
     }
     .th-q {
       display: flex;
       flex-direction: column;
-      min-height: 190px;
-      padding: 24px 26px;
+      min-height: 270px;
+      padding: 34px 38px;
       background: var(--canvas-bg);
       color: var(--canvas-ink);
       text-decoration: none;
@@ -108,22 +112,22 @@ extra = """
     .th-q3, .th-q4 { justify-content: flex-end; }
     .th-q-tag {
       font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 12px;
+      font-size: 13px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--link-blue);
     }
     .th-q-name {
-      margin: 6px 0 8px;
+      margin: 8px 0 12px;
       font-family: var(--serif);
-      font-size: 26px;
+      font-size: 34px;
       font-style: italic;
       line-height: 1.15;
     }
     .th-q-gloss {
-      max-width: 230px;
+      max-width: 300px;
       font-family: var(--serif);
-      font-size: 17px;
+      font-size: 20px;
       line-height: 1.35;
       color: var(--muted);
     }
@@ -134,24 +138,30 @@ extra = """
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 136px;
-      height: 136px;
-      margin: -68px 0 0 -68px;
+      width: 184px;
+      height: 184px;
+      margin: -92px 0 0 -92px;
       border-radius: 50%;
       background: var(--band-bg);
       color: var(--inverse-ink);
-      box-shadow: 0 0 0 7px var(--canvas-bg);
+      box-shadow: 0 0 0 9px var(--canvas-bg);
       font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 500;
       line-height: 1.25;
       letter-spacing: 0.04em;
       text-align: center;
       text-decoration: none;
     }
+    @media (max-width: 900px) {
+      .th-q { min-height: 230px; padding: 26px 26px; }
+      .th-q-name { font-size: 28px; }
+      .th-q-gloss { font-size: 18px; max-width: 240px; }
+      .th-q-core { width: 150px; height: 150px; margin: -75px 0 0 -75px; font-size: 16px; }
+    }
     @media (max-width: 600px) {
-      .th-q { min-height: 170px; padding: 16px 14px; }
-      .th-q-name { font-size: 20px; }
+      .th-q { min-height: 200px; padding: 18px 16px; }
+      .th-q-name { font-size: 22px; }
       .th-q-gloss { display: none; }
       .th-q-core { width: 96px; height: 96px; margin: -48px 0 0 -48px; font-size: 12px; box-shadow: 0 0 0 5px var(--canvas-bg); }
     }
