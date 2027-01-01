@@ -19,12 +19,24 @@ def entry(k):
 _, lead = entry('civilisation-theory')
 SECTIONS = [
   ('unification', 'A Unification of Theory', 'The four bodies of theory that civilisation theory unifies, each applied at a civilisation-scale.',
-   ['systems-theory', 'evolutionary-theory', 'critical-theory', 'game-theory']),
+   ['systems-theory', 'evolutionary-theory', 'game-theory', 'critical-theory']),
   ('thesis', 'The Thesis', 'Where the generative dynamics of existential risk come from: civilisation&rsquo;s initial conditions, developmental process and dominant paradigm.',
    ['existential-risk', 'initial-conditions', 'developmental-process', 'dominant-paradigm']),
   ('solution', 'The Solution', 'The only sufficient response, from this macrohistorical frame: civilisation design and transition.',
    ['civilisation-design', 'civilisation-transition', 'cultural-psychology']),
 ]
+
+# the quadrant diagram: the four theories around civilisation theory at the
+# centre, each quadrant linking to its entry below
+QUADS = [
+  ('systems-theory', 'Systems Theory', 'Wholes', 'How interacting parts give rise to behaviour that none of them has alone'),
+  ('evolutionary-theory', 'Evolutionary Theory', 'Change', 'How complex forms arise through variation, selection and inheritance'),
+  ('game-theory', 'Game Theory', 'Strategy', 'How the outcome for each actor depends on the choices of all the others'),
+  ('critical-theory', 'Critical Theory', 'Power', 'How power and ideology present particular arrangements as natural'),
+]
+DIAGRAM = ('        <figure class="th-quad" aria-label="Civilisation theory as the unification of systems, evolutionary, game and critical theory">\n'
+  + ''.join('          <a class="th-q th-q%d" href="#%s"><span class="th-q-tag">%s</span><span class="th-q-name">%s</span><span class="th-q-gloss">%s</span></a>\n' % (i + 1, k, tag, t, g) for i, (k, t, tag, g) in enumerate(QUADS))
+  + '          <a class="th-q-core title-top" href="#"><span>Civilisation<br>Theory</span></a>\n        </figure>\n')
 
 rd = open(repo + '/readings/index.html').read()
 head = rd[:rd.index('  <title>')].replace('<html lang="en" class="hide-scrollbar">', '<html lang="en">')
@@ -64,6 +76,82 @@ extra = """
       color: var(--muted);
     }
     .th-source a { color: inherit; text-underline-offset: 3px; }
+    /* the quadrant diagram: four cells, a hairline cross between them, and
+       civilisation theory in a circle where they meet */
+    .th-quad {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      margin: 36px 0 16px;
+      background: color-mix(in srgb, var(--link-blue) 55%, transparent);
+      border: 1px solid color-mix(in srgb, var(--link-blue) 55%, transparent);
+    }
+    .th-q {
+      display: flex;
+      flex-direction: column;
+      min-height: 190px;
+      padding: 24px 26px;
+      background: var(--canvas-bg);
+      color: var(--canvas-ink);
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .th-q:hover { background: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
+    /* (the right-hand cells read from the right, the lower ones from the foot,
+       so each theory sits in its outer corner, clear of the centre) */
+    .th-q2, .th-q4 { align-items: flex-end; text-align: right; }
+    .th-q3, .th-q4 { justify-content: flex-end; }
+    .th-q-tag {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--link-blue);
+    }
+    .th-q-name {
+      margin: 6px 0 8px;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-style: italic;
+      line-height: 1.15;
+    }
+    .th-q-gloss {
+      max-width: 230px;
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+    .th-q-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 136px;
+      height: 136px;
+      margin: -68px 0 0 -68px;
+      border-radius: 50%;
+      background: var(--band-bg);
+      color: var(--inverse-ink);
+      box-shadow: 0 0 0 7px var(--canvas-bg);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+      text-align: center;
+      text-decoration: none;
+    }
+    @media (max-width: 600px) {
+      .th-q { min-height: 170px; padding: 16px 14px; }
+      .th-q-name { font-size: 20px; }
+      .th-q-gloss { display: none; }
+      .th-q-core { width: 96px; height: 96px; margin: -48px 0 0 -48px; font-size: 12px; box-shadow: 0 0 0 5px var(--canvas-bg); }
+    }
+
     @media (max-width: 600px) {
       .th-lead p { font-size: 20px; }
       .th-entry p { font-size: 18px; }
@@ -84,6 +172,7 @@ contents = ''.join('          <li><a href="#%s">%s</a></li>\n' % (sid, t) for si
 body = []
 for sid, t, note, keys in SECTIONS:
     body.append('      <section class="rl-section" id="%s">\n        <h2><a class="heading-link" href="#%s">%s</a></h2>\n        <p class="rl-note">%s</p>\n' % (sid, sid, t, note))
+    if sid == 'unification': body.append(DIAGRAM)
     for k in keys:
         et, eh = entry(k)
         body.append('        <div class="th-entry" id="%s">\n          <h3><a href="#%s">%s</a></h3>\n          %s\n        </div>\n' % (k, k, et, eh))

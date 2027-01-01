@@ -277,6 +277,82 @@
       color: var(--muted);
     }
     .th-source a { color: inherit; text-underline-offset: 3px; }
+    /* the quadrant diagram: four cells, a hairline cross between them, and
+       civilisation theory in a circle where they meet */
+    .th-quad {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      margin: 36px 0 16px;
+      background: color-mix(in srgb, var(--link-blue) 55%, transparent);
+      border: 1px solid color-mix(in srgb, var(--link-blue) 55%, transparent);
+    }
+    .th-q {
+      display: flex;
+      flex-direction: column;
+      min-height: 190px;
+      padding: 24px 26px;
+      background: var(--canvas-bg);
+      color: var(--canvas-ink);
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .th-q:hover { background: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
+    /* (the right-hand cells read from the right, the lower ones from the foot,
+       so each theory sits in its outer corner, clear of the centre) */
+    .th-q2, .th-q4 { align-items: flex-end; text-align: right; }
+    .th-q3, .th-q4 { justify-content: flex-end; }
+    .th-q-tag {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--link-blue);
+    }
+    .th-q-name {
+      margin: 6px 0 8px;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-style: italic;
+      line-height: 1.15;
+    }
+    .th-q-gloss {
+      max-width: 230px;
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+    .th-q-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 136px;
+      height: 136px;
+      margin: -68px 0 0 -68px;
+      border-radius: 50%;
+      background: var(--band-bg);
+      color: var(--inverse-ink);
+      box-shadow: 0 0 0 7px var(--canvas-bg);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+      text-align: center;
+      text-decoration: none;
+    }
+    @media (max-width: 600px) {
+      .th-q { min-height: 170px; padding: 16px 14px; }
+      .th-q-name { font-size: 20px; }
+      .th-q-gloss { display: none; }
+      .th-q-core { width: 96px; height: 96px; margin: -48px 0 0 -48px; font-size: 12px; box-shadow: 0 0 0 5px var(--canvas-bg); }
+    }
+
     @media (max-width: 600px) {
       .th-lead p { font-size: 20px; }
       .th-entry p { font-size: 18px; }
@@ -311,6 +387,13 @@
       <section class="rl-section" id="unification">
         <h2><a class="heading-link" href="#unification">A Unification of Theory</a></h2>
         <p class="rl-note">The four bodies of theory that civilisation theory unifies, each applied at a civilisation-scale.</p>
+        <figure class="th-quad" aria-label="Civilisation theory as the unification of systems, evolutionary, game and critical theory">
+          <a class="th-q th-q1" href="#systems-theory"><span class="th-q-tag">Wholes</span><span class="th-q-name">Systems Theory</span><span class="th-q-gloss">How interacting parts give rise to behaviour that none of them has alone</span></a>
+          <a class="th-q th-q2" href="#evolutionary-theory"><span class="th-q-tag">Change</span><span class="th-q-name">Evolutionary Theory</span><span class="th-q-gloss">How complex forms arise through variation, selection and inheritance</span></a>
+          <a class="th-q th-q3" href="#game-theory"><span class="th-q-tag">Strategy</span><span class="th-q-name">Game Theory</span><span class="th-q-gloss">How the outcome for each actor depends on the choices of all the others</span></a>
+          <a class="th-q th-q4" href="#critical-theory"><span class="th-q-tag">Power</span><span class="th-q-name">Critical Theory</span><span class="th-q-gloss">How power and ideology present particular arrangements as natural</span></a>
+          <a class="th-q-core title-top" href="#"><span>Civilisation<br>Theory</span></a>
+        </figure>
         <div class="th-entry" id="systems-theory">
           <h3><a href="#systems-theory">Systems Theory</a></h3>
           <p><em>Systems theory</em> is the study of wholes – how interacting parts give rise to behaviour that none of them has alone. Developed through Ludwig von Bertalanffy’s general system theory, Norbert Wiener’s cybernetics (1948) and later work such as <a href="https://maxramsahoye.github.io/civilisationtheory.map/#donella-meadows" target="_blank" rel="noopener">Donella Meadows</a>’s <em>Thinking in Systems</em> (2008), it is concerned with feedback loops, stocks and flows, emergence, self-organisation and resilience. Its founding move, in Ludwig von Bertalanffy’s general systems theory of the 1940s and 1950s, was to look for principles – feedback, hierarchy, equifinality – that hold across physics, biology and society alike.</p>
@@ -319,13 +402,13 @@
           <h3><a href="#evolutionary-theory">Evolutionary Theory</a></h3>
           <p><em>Evolutionary theory</em> explains how complex forms arise through variation, selection and inheritance, without any designer. Beginning with Charles Darwin’s <em>On the Origin of Species</em> (1859), it has since been extended from genes to cultures, technologies and institutions. Applied to societies, it asks which selection pressures have favoured some social forms over others – and warns that what wins in competition is not necessarily what is good for its members or able to endure.</p>
         </div>
-        <div class="th-entry" id="critical-theory">
-          <h3><a href="#critical-theory">Critical Theory</a></h3>
-          <p><em>Critical theory</em> is the tradition of social theory that examines society in order to change it, exposing the forms of power and ideology that present particular arrangements as natural or inevitable. It originated with the Frankfurt School – <a href="https://maxramsahoye.github.io/civilisationtheory.map/#max-horkheimer" target="_blank" rel="noopener">Max Horkheimer</a>’s essay “Traditional and Critical Theory” (1937), <a href="https://maxramsahoye.github.io/civilisationtheory.map/#theodor-adorno" target="_blank" rel="noopener">Theodor Adorno</a>, <a href="https://maxramsahoye.github.io/civilisationtheory.map/#herbert-marcuse" target="_blank" rel="noopener">Herbert Marcuse</a> and later <a href="https://maxramsahoye.github.io/civilisationtheory.map/#jurgen-habermas" target="_blank" rel="noopener">Jürgen Habermas</a>. Its central claim is that social arrangements presented as natural or inevitable are historical, and so can be changed – and that criticism worth the name aims at freeing people, not only at describing them.</p><p>In its wider sense, as <em>critical social theory</em>, it seeks not only to describe how a social order works but to diagnose what is wrong with it – the forms of domination, exploitation and suffering it produces and conceals – and to identify the possibilities for emancipation within it. Its core is the critical theory of <a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-frankfurt-school" target="_blank" rel="noopener">the Frankfurt School</a>, from Horkheimer, Adorno, Marcuse and Benjamin to Habermas and <a href="https://maxramsahoye.github.io/civilisationtheory.map/#axel-honneth" target="_blank" rel="noopener">Honneth</a>, which joined Marx’s critique of political economy with philosophy, psychoanalysis and cultural analysis; around it are other traditions that share its aim – institutional critiques of business and the state, <a href="https://maxramsahoye.github.io/civilisationtheory.map/#michel-foucault" target="_blank" rel="noopener">Foucault</a>’s analyses of power, and postcolonial accounts of global inequality.</p>
-        </div>
         <div class="th-entry" id="game-theory">
           <h3><a href="#game-theory">Game Theory</a></h3>
           <p><em>Game theory</em> is the formal study of strategic interaction: how the outcome for each actor depends on the choices of all the others. Founded by John von Neumann and Oskar Morgenstern in <em>Theory of Games and Economic Behavior</em> (1944) and extended by John Nash’s concept of equilibrium (1950), it distinguishes zero-sum from positive-sum games and shows how individually rational choices can produce collectively irrational outcomes. Its best-known results – the <a href="https://maxramsahoye.github.io/civilisationtheory.map/#prisoners-dilemma" target="_blank" rel="noopener">prisoner’s dilemma</a>, the <a href="https://maxramsahoye.github.io/civilisationtheory.map/#tragedy-of-the-commons" target="_blank" rel="noopener">tragedy of the commons</a>, the Nash equilibrium – show how individually rational choices can combine into outcomes no one wants, and what repetition, rules or trust allow players to escape them.</p>
+        </div>
+        <div class="th-entry" id="critical-theory">
+          <h3><a href="#critical-theory">Critical Theory</a></h3>
+          <p><em>Critical theory</em> is the tradition of social theory that examines society in order to change it, exposing the forms of power and ideology that present particular arrangements as natural or inevitable. It originated with the Frankfurt School – <a href="https://maxramsahoye.github.io/civilisationtheory.map/#max-horkheimer" target="_blank" rel="noopener">Max Horkheimer</a>’s essay “Traditional and Critical Theory” (1937), <a href="https://maxramsahoye.github.io/civilisationtheory.map/#theodor-adorno" target="_blank" rel="noopener">Theodor Adorno</a>, <a href="https://maxramsahoye.github.io/civilisationtheory.map/#herbert-marcuse" target="_blank" rel="noopener">Herbert Marcuse</a> and later <a href="https://maxramsahoye.github.io/civilisationtheory.map/#jurgen-habermas" target="_blank" rel="noopener">Jürgen Habermas</a>. Its central claim is that social arrangements presented as natural or inevitable are historical, and so can be changed – and that criticism worth the name aims at freeing people, not only at describing them.</p><p>In its wider sense, as <em>critical social theory</em>, it seeks not only to describe how a social order works but to diagnose what is wrong with it – the forms of domination, exploitation and suffering it produces and conceals – and to identify the possibilities for emancipation within it. Its core is the critical theory of <a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-frankfurt-school" target="_blank" rel="noopener">the Frankfurt School</a>, from Horkheimer, Adorno, Marcuse and Benjamin to Habermas and <a href="https://maxramsahoye.github.io/civilisationtheory.map/#axel-honneth" target="_blank" rel="noopener">Honneth</a>, which joined Marx’s critique of political economy with philosophy, psychoanalysis and cultural analysis; around it are other traditions that share its aim – institutional critiques of business and the state, <a href="https://maxramsahoye.github.io/civilisationtheory.map/#michel-foucault" target="_blank" rel="noopener">Foucault</a>’s analyses of power, and postcolonial accounts of global inequality.</p>
         </div>
       </section>
       <section class="rl-section" id="thesis">
