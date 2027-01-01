@@ -2709,6 +2709,10 @@
 
     /* (the site's name above the band, also while it fades in) */
     html.cover .frame-header { z-index: 40; }
+    /* (its empty width lets clicks through to the top menu beneath it; its
+       own contents, the name and the contents menu, still take them) */
+    html.cover .frame-header { pointer-events: none; }
+    html.cover .frame-header > * { pointer-events: auto; }
 
     /* (more room between the line above the title, the title and the subtitle) */
     html.cover .article-header .article-author { grid-row: 2; margin-bottom: 40px; }
