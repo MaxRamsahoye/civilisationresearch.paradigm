@@ -60,6 +60,8 @@
         if (localStorage.getItem('crp.cover') !== 'off') document.documentElement.classList.add('cover');
         // the Overview's shaded band is the default; h switches to dividing lines
         if (localStorage.getItem('crp.overviewStyle') === 'lines') document.documentElement.classList.add('overview-lines');
+        // the cover's hairlines (l): off by default
+        if (localStorage.getItem('crp.coverLines') === 'on') document.documentElement.classList.add('cover-lines');
       } catch (e) {}
     })();
   </script>
@@ -2660,6 +2662,11 @@
        along its foot the three parts the subtitle names */
     .cover-strip { display: none; }
 
+    /* l: hairlines on the cover and its bands (round the three parts, above
+       and below the darker bands, and where the band ends); off by default */
+    :root { --cover-line: transparent; }
+    html.cover-lines { --cover-line: color-mix(in srgb, var(--inverse-ink) 24%, transparent); }
+
     html.cover :is(.site-title, .left-controls, .top-nav, .article-header) {
       --canvas-bg: var(--inverse-bg);
       --canvas-ink: var(--inverse-ink);
@@ -2735,8 +2742,8 @@
       box-sizing: border-box;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
-      border-bottom: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
+      border-top: 1px solid var(--cover-line);
+      border-bottom: 1px solid var(--cover-line);
       /* (the darker shade, as the bands after the Overview) */
       background: var(--inverse-bg-alt);
       text-align: left;
@@ -2746,20 +2753,20 @@
     /* (and one where the band ends) */
     html.cover:not(.overview-lines) .in-band:not(:has(+ section.in-band))::before {
       box-sizing: border-box;
-      border-bottom: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
+      border-bottom: 1px solid var(--cover-line);
     }
 
     html.cover:not(.overview-lines) .in-band.band-alt::before {
       box-sizing: border-box;
-      border-top: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
-      border-bottom: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
+      border-top: 1px solid var(--cover-line);
+      border-bottom: 1px solid var(--cover-line);
     }
 
     html.cover .cover-part {
       display: flex;
       flex-direction: column;
       padding: 32px 48px 0;
-      border-left: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
+      border-left: 1px solid var(--cover-line);
     }
 
     html.cover .cover-part:first-child {
@@ -2812,7 +2819,7 @@
         align-content: center;
         padding: 0 24px;
         border-left: 0;
-        border-top: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
+        border-top: 1px solid var(--cover-line);
       }
       html.cover .cover-part:first-child { border-top: 0; }
       .cover-num { font-size: 12px; }
@@ -4387,9 +4394,15 @@
       }
 
 
-      var SHORTCUTS = { b: cycleBand, c: toggleColour, d: toggleDesign, f: toggleSerifHeadings, h: toggleOverviewLines };
+      // l switches the cover's hairlines on and off
+      function toggleCoverLines() {
+        var on = root.classList.toggle('cover-lines');
+        try { localStorage.setItem('crp.coverLines', on ? 'on' : 'off'); } catch (err) {}
+      }
 
-      // b, c, d, f and h have no button: their ripple shows where the pointer is
+      var SHORTCUTS = { b: cycleBand, c: toggleColour, d: toggleDesign, f: toggleSerifHeadings, h: toggleOverviewLines, l: toggleCoverLines };
+
+      // b, c, d, f, h and l have no button: their ripple shows where the pointer is
       var pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
       document.addEventListener('mousemove', function (e) {
         pointer.x = e.clientX;
