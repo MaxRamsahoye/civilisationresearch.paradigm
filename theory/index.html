@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Civilisation Theory: a unification of theory applied at a civilisation-scale.">
+  <link id="favicon-ico" rel="icon" href="../favicon/favicon-light.ico?v=grid3" sizes="32x32">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32-light.png?v=grid3">
+  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="../favicon/favicon-192-light.png?v=grid3">
+  <link id="favicon-apple" rel="apple-touch-icon" href="../favicon/apple-touch-icon-light.png?v=grid3">
+  <link id="favicon-svg" rel="icon" type="image/svg+xml" href="../favicon/favicon-light.svg?v=grid3">
+  <script>
+    try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        // a refresh always lands at the top of the page, even with a section in the address
+        var navType = (performance.getEntriesByType && (performance.getEntriesByType('navigation')[0] || {}).type) || '';
+        if (navType === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+        if (navType === 'reload') window.addEventListener('load', function () { window.scrollTo(0, 0); });
+    } catch (e) {}
+    try {
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      // arriving from another page of this site (its own folder: another site may share the address), or a refresh, or back/forward: fade in
+      var fromSite = false;
+      try { fromSite = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL('../', location.href)); } catch (e) {}
+      // browsers with cross-document view transitions crossfade between pages
+      // themselves; the others fade out and in (and so does a refresh)
+      var vt = 'CSSViewTransitionRule' in window;
+      if (vt) document.documentElement.classList.add('vt');
+      if ((fromSite || (navEntry && navEntry.type !== 'navigate')) && (!vt || (navEntry && navEntry.type === 'reload'))) document.documentElement.classList.add('page-entering');
+    } catch (e) {}
+    try {
+      // no theme chosen yet: follow the system setting
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('crp.theme');
+      // a theme chosen with t holds only until the system setting changes
+      if (t && localStorage.getItem('crp.themeSystem') !== sys) { t = null; localStorage.removeItem('crp.theme'); }
+      t = t || sys;
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('crp.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
+      if (localStorage.getItem('crp.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+      // the band colour (b): midnight green by default, or sepia, midnight blue or black
+      var band = localStorage.getItem('crp.bandColour') || 'green';
+      if (band === 'purple') band = 'green';
+      if (band !== 'black' && band !== 'white') band = 'green'; document.documentElement.classList.add('band-' + band);
+    } catch (e) {}
+  </script>
+  <title>Theory — Civilisational Paradigm</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Civilisational Paradigm">
+  <meta property="og:title" content="Civilisation Theory">
+  <meta property="og:description" content="Civilisation Theory: a unification of theory applied at a civilisation-scale.">
+  <meta property="og:url" content="https://maxramsahoye.github.io/civilisationresearch.paradigm/theory/">
+  <meta property="og:image" content="https://maxramsahoye.github.io/civilisationresearch.paradigm/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../assets/site.css?v=f67481e9" rel="stylesheet">
+  <style>
+    /* the reading list: a band at the top with the epigraph, title and
+       subtitle, then the list by section, each entry its linked title with
+       the author, venue and year beneath; a reading under another is set in */
+    .site-footer { display: none !important; }
+
+    /* (the site's name pinned in the top-right corner, as on the PDF page) */
+    .site-title,
+    body.footer-in-view .site-title {
+      position: fixed; z-index: 10; top: 32px; right: 40px; left: auto; bottom: auto;
+      margin: 0; text-align: right; opacity: 1; pointer-events: auto;
+    }
+    @media (max-width: 960px) {
+      .site-title, body.footer-in-view .site-title { top: 26px; right: 24px; }
+    }
+    @media (max-width: 900px) {
+      .site-title, body.footer-in-view .site-title { position: absolute; }
+    }
+    @media (max-width: 600px) {
+      .site-title, body.footer-in-view .site-title { top: 22px; font-size: 15px; }
+    }
+
+    .rl-top {
+      background: var(--band-bg);
+      padding: 168px 24px 72px;
+    }
+    .rl-top-inner,
+    .rl-main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .rl-epigraph {
+      margin: 0 0 40px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .rl-epigraph cite {
+      display: block;
+      margin-top: 6px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-style: normal;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+    .rl-top .page-title {
+      margin: 0 0 16px;
+    }
+    .rl-top .page-intro {
+      margin: 0 0 40px;
+    }
+    .rl-count {
+      margin: 0 0 14px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+    .rl-contents {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-rows: repeat(4, auto);
+      justify-content: start;
+      column-gap: 48px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .rl-contents li { break-inside: avoid; margin: 0 0 6px; padding-left: 1.3em; text-indent: -1.3em; }
+    .rl-contents li::before { content: '\2014\00a0\00a0'; }
+    .rl-contents a { color: inherit; text-decoration: none; }
+    .rl-contents a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .rl-contents li:nth-child(-n+4) { grid-column: 1; }   /* the four Civilisational sections */
+    .rl-contents li:nth-child(n+5):nth-child(-n+7) { grid-column: 2; }   /* the three meta- sections */
+    .rl-contents li:nth-child(n+8) { grid-column: 3; }   /* the two macro- sections and CRI */
+    .rl-contents li:nth-child(4n+1) { grid-row: 1; } .rl-contents li:nth-child(2), .rl-contents li:nth-child(6), .rl-contents li:nth-child(9) { grid-row: 2; } .rl-contents li:nth-child(3), .rl-contents li:nth-child(7), .rl-contents li:nth-child(10) { grid-row: 3; } .rl-contents li:nth-child(4) { grid-row: 4; }
+    .rl-contents .rl-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
+    @media (max-width: 760px) {
+      .rl-contents { grid-template-rows: none; }
+      .rl-contents li { grid-column: 1 !important; grid-row: auto !important; }
+      .rl-contents li:nth-child(4), .rl-contents li:nth-child(7) { margin-bottom: 18px; }
+    }
+
+    .rl-main {
+      padding: 24px 24px 96px;
+      box-sizing: content-box;
+    }
+
+    /* the CRI articles in the band's colour, edge to edge, as the top band */
+    .rl-band {
+      background: var(--band-bg);
+      padding: 8px 24px 112px;
+    }
+    .rl-band-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .rl-band .rl-title { color: var(--canvas-ink); }
+    /* the corner name and up arrow take the band's colours over it too */
+    html:not([data-theme]) :is(.site-title, .scroll-top-btn).over-rl-band {
+      --canvas-ink: var(--inverse-ink);
+      color: var(--inverse-ink);
+    }
+    .rl-section {
+      scroll-margin-top: 40px;
+    }
+    .rl-section h2 {
+      margin: 64px 0 8px;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.2;
+      font-synthesis: none;
+      -webkit-text-stroke: 0.7px currentColor;
+    }
+    .rl-section h2 a { color: inherit; text-decoration: none; }
+    /* a subheading within a section, as the article's labels */
+    .rl-section h3 {
+      margin: 40px 0 0;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      scroll-margin-top: 40px;
+    }
+    .rl-section h3 a { color: inherit; text-decoration: none; }
+    .rl-note {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.4;
+      color: var(--canvas-ink);
+    }
+    .rl-list,
+    .rl-children {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .rl-list { margin-top: 20px; }
+    .rl-entry {
+      margin: 0 0 20px;
+      padding-left: 1.3em;
+      text-indent: -1.3em;
+    }
+    .rl-entry::before {
+      content: '\2014\00a0\00a0';
+      color: var(--link-blue);
+    }
+    .rl-entry > * { text-indent: 0; }
+    .rl-children { margin-top: 14px; }
+    .rl-entry.rl-sub { margin-bottom: 14px; }
+    .rl-entry.rl-sub::before {
+      content: '\25CB\00a0\00a0';
+      font-size: 0.7em;
+      vertical-align: 0.15em;
+    }
+    .rl-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.35;
+      color: var(--canvas-ink);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--link-blue) 60%, transparent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .rl-title:hover { color: var(--link-blue); text-decoration-color: currentColor; }
+    .rl-title-plain { text-decoration: none; }
+    .rl-sub .rl-title { font-size: 19px; }
+    .rl-meta {
+      display: block;
+      margin-top: 8px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--canvas-ink);
+    }
+    .rl-meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    @media (max-width: 600px) {
+      .rl-top { padding-top: 120px; }
+      .rl-title { font-size: 19px; }
+      .rl-sub .rl-title { font-size: 17px; }
+      .rl-section h2 { font-size: 26px; }
+    }
+
+    /* the theory page: the entry's definition in the top band, then its
+       terms by section, each with its own entry from the map */
+    .th-lead p {
+      margin: 0 0 18px;
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.4;
+    }
+    .th-lead a, .th-entry a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .th-lead { margin: 0 0 40px; }
+    .th-entry { margin: 36px 0 0; }
+    .th-entry h3 { margin: 0 0 10px; }
+    .th-entry p {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--canvas-ink);
+    }
+    .th-entry a { text-decoration-color: color-mix(in srgb, var(--link-blue) 60%, transparent); }
+    .th-entry a:hover { color: var(--link-blue); text-decoration-color: currentColor; }
+    .th-source {
+      margin: 72px 0 0;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .th-source a { color: inherit; text-underline-offset: 3px; }
+    @media (max-width: 600px) {
+      .th-lead p { font-size: 20px; }
+      .th-entry p { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
+    <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
+      <path d="M10,10.5 L5,6"/>
+    </svg>
+  </a>
+
+  <main>
+    <div class="rl-top on-band">
+      <div class="rl-top-inner">
+        <h1 class="page-title"><a class="heading-link title-top" href="#">Civilisation Theory</a></h1>
+        <p class="page-intro">From <a href="https://maxramsahoye.github.io/civilisationtheory.map/#civilisation-theory" target="_blank" rel="noopener"><em>The Civilisational Map</em></a></p>
+        <div class="th-lead">
+          <p><em>Civilisation Theory</em> is a unification of all forms of theory – primarily, systems theory, evolutionary theory, critical theory and game theory – applied at a civilisation-scale. The thesis of civilisation theory is that the generative dynamics of existential risk(s) emerge from the initial conditions, developmental process and dominant paradigm of civilisation itself.</p><p>From this macrohistorical frame of reference, the only sufficient solution is civilisation design and transition: to realise a new form of political economy (structure) and cultural psychology (superstructure), compatible with 21st century technology (infrastructure).</p>
+        </div>
+        <ul class="rl-contents th-contents" aria-label="Sections">
+          <li><a href="#unification">A Unification of Theory</a></li>
+          <li><a href="#thesis">The Thesis</a></li>
+          <li><a href="#solution">The Solution</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rl-main">
+      <section class="rl-section" id="unification">
+        <h2><a class="heading-link" href="#unification">A Unification of Theory</a></h2>
+        <p class="rl-note">The four bodies of theory that civilisation theory unifies, each applied at a civilisation-scale.</p>
+        <div class="th-entry" id="systems-theory">
+          <h3><a href="#systems-theory">Systems Theory</a></h3>
+          <p><em>Systems theory</em> is the study of wholes – how interacting parts give rise to behaviour that none of them has alone. Developed through Ludwig von Bertalanffy’s general system theory, Norbert Wiener’s cybernetics (1948) and later work such as <a href="https://maxramsahoye.github.io/civilisationtheory.map/#donella-meadows" target="_blank" rel="noopener">Donella Meadows</a>’s <em>Thinking in Systems</em> (2008), it is concerned with feedback loops, stocks and flows, emergence, self-organisation and resilience. Its founding move, in Ludwig von Bertalanffy’s general systems theory of the 1940s and 1950s, was to look for principles – feedback, hierarchy, equifinality – that hold across physics, biology and society alike.</p>
+        </div>
+        <div class="th-entry" id="evolutionary-theory">
+          <h3><a href="#evolutionary-theory">Evolutionary Theory</a></h3>
+          <p><em>Evolutionary theory</em> explains how complex forms arise through variation, selection and inheritance, without any designer. Beginning with Charles Darwin’s <em>On the Origin of Species</em> (1859), it has since been extended from genes to cultures, technologies and institutions. Applied to societies, it asks which selection pressures have favoured some social forms over others – and warns that what wins in competition is not necessarily what is good for its members or able to endure.</p>
+        </div>
+        <div class="th-entry" id="critical-theory">
+          <h3><a href="#critical-theory">Critical Theory</a></h3>
+          <p><em>Critical theory</em> is the tradition of social theory that examines society in order to change it, exposing the forms of power and ideology that present particular arrangements as natural or inevitable. It originated with the Frankfurt School – <a href="https://maxramsahoye.github.io/civilisationtheory.map/#max-horkheimer" target="_blank" rel="noopener">Max Horkheimer</a>’s essay “Traditional and Critical Theory” (1937), <a href="https://maxramsahoye.github.io/civilisationtheory.map/#theodor-adorno" target="_blank" rel="noopener">Theodor Adorno</a>, <a href="https://maxramsahoye.github.io/civilisationtheory.map/#herbert-marcuse" target="_blank" rel="noopener">Herbert Marcuse</a> and later <a href="https://maxramsahoye.github.io/civilisationtheory.map/#jurgen-habermas" target="_blank" rel="noopener">Jürgen Habermas</a>. Its central claim is that social arrangements presented as natural or inevitable are historical, and so can be changed – and that criticism worth the name aims at freeing people, not only at describing them.</p><p>In its wider sense, as <em>critical social theory</em>, it seeks not only to describe how a social order works but to diagnose what is wrong with it – the forms of domination, exploitation and suffering it produces and conceals – and to identify the possibilities for emancipation within it. Its core is the critical theory of <a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-frankfurt-school" target="_blank" rel="noopener">the Frankfurt School</a>, from Horkheimer, Adorno, Marcuse and Benjamin to Habermas and <a href="https://maxramsahoye.github.io/civilisationtheory.map/#axel-honneth" target="_blank" rel="noopener">Honneth</a>, which joined Marx’s critique of political economy with philosophy, psychoanalysis and cultural analysis; around it are other traditions that share its aim – institutional critiques of business and the state, <a href="https://maxramsahoye.github.io/civilisationtheory.map/#michel-foucault" target="_blank" rel="noopener">Foucault</a>’s analyses of power, and postcolonial accounts of global inequality.</p>
+        </div>
+        <div class="th-entry" id="game-theory">
+          <h3><a href="#game-theory">Game Theory</a></h3>
+          <p><em>Game theory</em> is the formal study of strategic interaction: how the outcome for each actor depends on the choices of all the others. Founded by John von Neumann and Oskar Morgenstern in <em>Theory of Games and Economic Behavior</em> (1944) and extended by John Nash’s concept of equilibrium (1950), it distinguishes zero-sum from positive-sum games and shows how individually rational choices can produce collectively irrational outcomes. Its best-known results – the <a href="https://maxramsahoye.github.io/civilisationtheory.map/#prisoners-dilemma" target="_blank" rel="noopener">prisoner’s dilemma</a>, the <a href="https://maxramsahoye.github.io/civilisationtheory.map/#tragedy-of-the-commons" target="_blank" rel="noopener">tragedy of the commons</a>, the Nash equilibrium – show how individually rational choices can combine into outcomes no one wants, and what repetition, rules or trust allow players to escape them.</p>
+        </div>
+      </section>
+      <section class="rl-section" id="thesis">
+        <h2><a class="heading-link" href="#thesis">The Thesis</a></h2>
+        <p class="rl-note">Where the generative dynamics of existential risk come from: civilisation&rsquo;s initial conditions, developmental process and dominant paradigm.</p>
+        <div class="th-entry" id="existential-risk">
+          <h3><a href="#existential-risk">Existential Risk</a></h3>
+          <p>An <em>existential risk</em> is a risk that threatens the extinction of humanity, or the permanent and drastic curtailment of its potential. Formalised by Nick Bostrom (2002) and developed within existential risk studies, the concept is usually applied to discrete hazards such as advanced AI, engineered pandemics, nuclear war and severe climate change.</p><p>Seen through the <a href="https://maxramsahoye.github.io/civilisationtheory.map/#metacrisis" target="_blank" rel="noopener">metacrisis</a>, these hazards appear instead as emergent outcomes of shared underlying dynamics, and any response must avoid two failure modes at once: destruction, when powerful technology remains in the hands of uncoordinated, competing actors; and dystopia, when that risk is controlled through concentrated, unaccountable power.</p>
+        </div>
+        <div class="th-entry" id="initial-conditions">
+          <h3><a href="#initial-conditions">Initial Conditions</a></h3>
+          <p>The <em>initial conditions</em> of civilisation are the circumstances in which it first arose: settled agriculture, surplus, rising population density and the competition between groups that these made possible. Like the initial conditions of a dynamical system, they do not fix every later state, but they constrain the paths open to it – and some of the tendencies set in motion at the start have never been reversed.</p><p>The question is old – Rousseau located the origin of inequality in the first enclosure of land – and it has been taken up in archaeology and anthropology, from Robert Carneiro’s account of how states arose under environmental circumscription to James C. Scott’s <em>Against the Grain</em> (2017) on the early agrarian states.</p>
+        </div>
+        <div class="th-entry" id="developmental-process">
+          <h3><a href="#developmental-process">Developmental Process</a></h3>
+          <p>The <em>developmental process</em> of civilisation is the way it has unfolded from its initial conditions: the long sequence of selection, accumulation and technological change by which some social forms spread and others disappeared. It is less a plan than a path, shaped at each step by what was already in place and by what out-competed what.</p><p>Accounts of it range from the stage theories of the nineteenth century to evolutionary and world-systems approaches, and differ above all on whether the process has a direction – progress, complexity, acceleration – or only a history.</p>
+        </div>
+        <div class="th-entry" id="dominant-paradigm">
+          <h3><a href="#dominant-paradigm">Dominant Civilisational Paradigm</a></h3>
+          <p>The <em>dominant paradigm</em> is the set of shared assumptions – about value, progress, nature, the self and the good life – out of which a civilisation’s institutions arise, and which usually goes unexamined because it is taken as reality itself. The term draws on <a href="https://maxramsahoye.github.io/civilisationtheory.map/#thomas-kuhn" target="_blank" rel="noopener">Thomas Kuhn</a>’s account of paradigms in <em>The Structure of Scientific Revolutions</em> (1962), while <a href="https://maxramsahoye.github.io/civilisationtheory.map/#donella-meadows" target="_blank" rel="noopener">Donella Meadows</a> (1999) identified the paradigm as one of the highest leverage points for changing any system. The present paradigm of growth, competition and extraction can be read as one of the origins of the <a href="https://maxramsahoye.github.io/civilisationtheory.map/#metacrisis" target="_blank" rel="noopener">metacrisis</a>, alongside civilisation’s developmental process and initial conditions.</p>
+        </div>
+      </section>
+      <section class="rl-section" id="solution">
+        <h2><a class="heading-link" href="#solution">The Solution</a></h2>
+        <p class="rl-note">The only sufficient response, from this macrohistorical frame: civilisation design and transition.</p>
+        <div class="th-entry" id="civilisation-design">
+          <h3><a href="#civilisation-design">Civilisation Design</a></h3>
+          <p><em>Civilisation design</em> is the deliberate design of the basic structures of civilisation – its political economy (structure), cultural psychology (superstructure) and technology (infrastructure) – as one integrated system, rather than reform within the existing one. Because a change to one layer tends to be reabsorbed by the others, the three must be designed to be compatible, and the design must include a viable path of transition that avoids both destruction and dystopia along the way.</p><p>Drawing on a cybernetic lineage that runs through Buckminster Fuller, Stafford Beer and Jacque Fresco, civilisation design responds to the <a href="https://maxramsahoye.github.io/civilisationtheory.map/#metacrisis" target="_blank" rel="noopener">metacrisis</a> at the level of its causes, and aims at a <a href="https://maxramsahoye.github.io/civilisationtheory.map/#viable-life-world-system" target="_blank" rel="noopener">viable life-world-system</a>.</p>
+        </div>
+        <div class="th-entry" id="civilisation-transition">
+          <h3><a href="#civilisation-transition">Civilisational Transition</a></h3>
+          <p><em>Civilisation transition</em> is the process of moving from the present civilisation to a designed one: the path, rather than the destination, of <a href="https://maxramsahoye.github.io/civilisationtheory.map/#civilisation-design" target="_blank" rel="noopener">civilisation design</a>. A viable transition must remain functional at every stage, keeping people fed, housed and governed while the underlying structures change, and must avoid both failure modes of <a href="https://maxramsahoye.github.io/civilisationtheory.map/#existential-risk" target="_blank" rel="noopener">existential risk</a> along the way – collapse into destruction, or capture by concentrated power. Transition is therefore a design problem in its own right, rather than something that follows automatically from a good blueprint.</p>
+        </div>
+        <div class="th-entry" id="cultural-psychology">
+          <h3><a href="#cultural-psychology">Cultural Psychology</a></h3>
+          <p><em>Cultural psychology</em> is the study of how culture and mind make each other up: how the meanings, practices and institutions of a culture shape the psyches of those within it, and how those psyches in turn reproduce and change the culture. Against the assumption of a universal mind on which culture is merely a surface layer, it holds, in Richard Shweder’s phrase, that culture and psyche are mutually constituted. For a metatheory of civilisation it names the dimensions along which a civilisation forms the people who live in it: what shows up for them in experience (<a href="https://maxramsahoye.github.io/civilisationtheory.map/#phenomenology" target="_blank" rel="noopener">phenomenology</a>), what they value (<a href="https://maxramsahoye.github.io/civilisationtheory.map/#axiology" target="_blank" rel="noopener">axiology</a>), what they take to be real (<a href="https://maxramsahoye.github.io/civilisationtheory.map/#ontology" target="_blank" rel="noopener">ontology</a>) and how they come to know it (<a href="https://maxramsahoye.github.io/civilisationtheory.map/#epistemology" target="_blank" rel="noopener">epistemology</a>). Together these make up a civilisation’s <a href="https://maxramsahoye.github.io/civilisationtheory.map/#super-structure" target="_blank" rel="noopener">superstructure</a>, and any transition to a new civilisation must change them as well.</p>
+        </div>
+      </section>
+      <p class="th-source">Entries from <a href="https://maxramsahoye.github.io/civilisationtheory.map/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a>, the supplementary wiki.</p>
+    </div>
+  </main>
+
+  <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
+    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+      <polygon points="14,9.078 20.328,18.922 14,15.969 7.672,18.922"/>
+    </svg>
+  </button>
+  <script>
+    // the up arrow, once the top band has scrolled away
+    (function () {
+      var up = document.querySelector('.scroll-top-btn');
+      function show() { up.classList.toggle('visible', window.scrollY > 600); }
+      window.addEventListener('scroll', show, { passive: true });
+      show();
+    })();
+  </script>
+
+  <a class="site-title" href="../">Civilisational<br>Paradigm</a>
+  <script src="../assets/site.js?v=299a9a6d" data-base="../"></script>
+  <script src="../assets/tools.js?v=baeda6f9"></script>
+</body>
+</html>
