@@ -283,7 +283,7 @@
       --quad-w: min(1000px, 100vw - 48px);
       width: var(--quad-w);
       box-sizing: border-box;
-      margin: 56px 0 0 calc(50% - var(--quad-w) / 2);
+      margin: 96px 0 0 calc(50% - var(--quad-w) / 2);
       padding: 40px max(22px, (var(--quad-w) - 760px) / 2) 44px;
       background: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg));
     }
@@ -324,7 +324,7 @@
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1px;
+      gap: 2px;
       /* wider than the text column, centred on it */
       --quad-w: min(1000px, 100vw - 48px);
       width: var(--quad-w);
@@ -380,17 +380,17 @@
       height: 184px;
       margin: -92px 0 0 -92px;
       box-sizing: border-box;
-      border: 1px solid color-mix(in srgb, var(--link-blue) 55%, transparent);
+      border: 2px solid color-mix(in srgb, var(--link-blue) 55%, transparent);
       border-radius: 50%;
       /* a solid face, with the cross carried a little way in past the ring
          (so a lit quadrant's tint stays outside it) */
       --ring-in: 14px;
       --cross: color-mix(in srgb, var(--link-blue) 55%, var(--canvas-bg));
       background:
-        linear-gradient(var(--cross), var(--cross)) left center / var(--ring-in) 1px no-repeat,
-        linear-gradient(var(--cross), var(--cross)) right center / var(--ring-in) 1px no-repeat,
-        linear-gradient(var(--cross), var(--cross)) center top / 1px var(--ring-in) no-repeat,
-        linear-gradient(var(--cross), var(--cross)) center bottom / 1px var(--ring-in) no-repeat,
+        linear-gradient(var(--cross), var(--cross)) left center / var(--ring-in) 2px no-repeat,
+        linear-gradient(var(--cross), var(--cross)) right center / var(--ring-in) 2px no-repeat,
+        linear-gradient(var(--cross), var(--cross)) center top / 2px var(--ring-in) no-repeat,
+        linear-gradient(var(--cross), var(--cross)) center bottom / 2px var(--ring-in) no-repeat,
         var(--canvas-bg-core, var(--canvas-bg));
       color: var(--canvas-ink);
       font-family: 'IBM Plex Sans', sans-serif;
