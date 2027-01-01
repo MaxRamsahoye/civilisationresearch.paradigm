@@ -2710,7 +2710,16 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       border-top: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
       border-bottom: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
+      /* (the darker shade, as the bands after the Overview) */
+      background: var(--inverse-bg-alt);
       text-align: left;
+    }
+
+    /* the strip's lines again, above and below each darker band */
+    html.cover:not(.overview-lines) .in-band.band-alt::before {
+      box-sizing: border-box;
+      border-top: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
     }
 
     html.cover .cover-part {
