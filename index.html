@@ -702,14 +702,16 @@
     html.hero-wait .article-header .article-author,
     html.hero-wait .article-header .title-line,
     html.hero-wait .article-header .article-subtitle,
-    html.hero-wait .article-header > .next-screen {
+    html.hero-wait .article-header > .next-screen,
+    html.hero-wait .cover-strip {
       opacity: 0;
     }
 
     html.hero-in .frame-header,
     html.hero-in .top-nav,
     html.hero-in .left-controls,
-    html.hero-in .article-header > .next-screen {
+    html.hero-in .article-header > .next-screen,
+    html.hero-in .cover-strip {
       animation: hero-fade 1.2s ease-out backwards;
     }
 
@@ -730,6 +732,8 @@
     html.hero-in .top-nav,
     html.hero-in .left-controls { animation-delay: 1s; }
     html.hero-in .article-header > .next-screen { animation-delay: 1.3s; }
+    /* (the cover's three parts with the site's name and menu) */
+    html.hero-in .cover-strip { animation-delay: 1s; }
 
     @keyframes hero-fade {
       from { opacity: 0; }
@@ -2652,8 +2656,8 @@
       --link: var(--inverse-ink);
     }
 
-    /* (the site's name above the band) */
-    html.cover .site-title { z-index: 40; }
+    /* (the site's name above the band, also while it fades in) */
+    html.cover .frame-header { z-index: 40; }
 
     /* (more room between the line above the title, the title and the subtitle) */
     html.cover .article-header .article-author { margin-bottom: 48px; }
