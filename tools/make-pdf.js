@@ -94,22 +94,23 @@ const CSS = `
   /* (the contents are links, but read as a plain list) */
   .band-page #contents a { text-decoration: none; }
   .band-page #contents .live-list.contents-after { columns: 1; margin-top: 10pt; }
-  /* a little smaller than the article's text, so that the Overview keeps to its page */
-  .band-page { font-size: 10.8pt; line-height: 1.32; }
-  .band-page h2 { font-size: 17pt; }
-  .band-page section + section { margin-top: 12pt; }
+  /* a touch smaller than the article's text, so that the Overview keeps to its page */
+  .band-page { font-size: 12.5pt; line-height: 1.4; }
+  .band-page h2 { font-size: 19pt; margin-bottom: 9pt; }
+  .band-page p { margin-bottom: 9pt; }
+  .band-page section + section { margin-top: 20pt; }
   .band-page #structure + #contents { margin-top: 26pt; }
   .band-page h2 { margin-top: 0; }
-  .band-page p + h2 { margin-top: 11pt; }
+  .band-page p + h2 { margin-top: 18pt; }
   .band-page section > :last-child { margin-bottom: 0; }
   /* the darker band of the site (Structure): edge to edge across its page, in
      the darker shade of the midnight green */
-  .band-page section.band-alt { margin: 0 -24mm; padding: 7mm 24mm; background: #092617; }
+  .band-page section.band-alt { margin: 0 -24mm; padding: 10mm 24mm; background: #092617; }
   /* first on its page, it runs up to the top edge: the top of the page, not
      a band across it, and what follows sits below it rather than centred */
   .band-page:has(> section.band-alt:first-child) { justify-content: flex-start; }
   .band-page > section.band-alt:first-child { margin-top: -24mm; padding-top: 30mm; padding-bottom: 20mm; }
-  .band-page section.band-alt + section { margin-top: 12pt; }
+  .band-page section.band-alt + section { margin-top: 20pt; }
   /* the article proper starts on a page of its own */
   .article-start { break-before: page; }
   .article-start > h2:first-child { margin-top: 0; }
