@@ -93,13 +93,13 @@ const CSS = `
   .band-page a { color: inherit; text-decoration: underline; text-underline-offset: 2pt; }
   /* (the contents are links, but read as a plain list) */
   .band-page #contents a { text-decoration: none; }
-  .band-page #contents .live-list.contents-after { columns: 1; margin-top: 10pt; }
-  /* a touch smaller than the article's text, so that the Overview keeps to its page */
-  .band-page { font-size: 12.5pt; line-height: 1.4; }
-  .band-page h2 { font-size: 19pt; margin-bottom: 9pt; }
+  .band-page #contents .live-list.contents-after { columns: 1; margin-top: 7pt; }
+  /* the article's own text size */
+  .band-page { font-size: 13.5pt; line-height: 1.42; }
+  .band-page h2 { font-size: 20pt; margin-bottom: 9pt; }
   .band-page p { margin-bottom: 9pt; }
   .band-page section + section { margin-top: 20pt; }
-  .band-page #structure + #contents { margin-top: 26pt; }
+  .band-page #structure + #contents { margin-top: 16pt; }
   .band-page h2 { margin-top: 0; }
   .band-page p + h2 { margin-top: 18pt; }
   .band-page section > :last-child { margin-bottom: 0; }
@@ -109,8 +109,9 @@ const CSS = `
   /* first on its page, it runs up to the top edge: the top of the page, not
      a band across it, and what follows sits below it rather than centred */
   .band-page:has(> section.band-alt:first-child) { justify-content: flex-start; }
-  .band-page > section.band-alt:first-child { margin-top: -24mm; padding-top: 30mm; padding-bottom: 20mm; }
-  .band-page section.band-alt + section { margin-top: 20pt; }
+  /* (up by the page's own padding only, so as not to reach back onto the page before) */
+  .band-page > section.band-alt:first-child { margin-top: -10mm; padding-top: 16mm; padding-bottom: 9mm; }
+  .band-page section.band-alt + section { margin-top: 16pt; }
   /* the article proper starts on a page of its own */
   .article-start { break-before: page; }
   .article-start > h2:first-child { margin-top: 0; }
@@ -123,9 +124,9 @@ const CSS = `
   #contents .live-list:not(.live-sub) { font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5pt; }
   /* the Contents on a page of its own (with the Structure), down a single column */
   #contents .live-list:not(.live-sub) { columns: 1; font-size: 12.5pt; }
-  #contents .live-list:not(.live-sub) > li { margin-bottom: 10pt; }
-  #contents .live-sub { margin-top: 6pt; }
-  #contents .live-sub li { margin-bottom: 4pt; }
+  #contents .live-list:not(.live-sub) > li { margin-bottom: 7pt; }
+  #contents .live-sub { margin-top: 4pt; }
+  #contents .live-sub li { margin-bottom: 2pt; }
   #contents .live-list:not(.live-sub) > li { break-inside: avoid; }
   #contents .live-sub { font-size: 10.5pt; }
   hr { border: 0; border-top: 0.75pt solid #999; margin: 16pt 0; }
@@ -165,11 +166,12 @@ const CSS = `
       subtitle: q('.article-subtitle').innerHTML.replace('macro-scale', '<span style="white-space: nowrap">macro-scale</span>'),
       strip: q('.cover-strip') ? q('.cover-strip').innerHTML.replace(/cover-name/g, 'cover-label') : '',
       // the Overview and the sections after it in the band, on one page
-      // (the Paradigm Structure and the Article Contents on a band page of
-      // their own, after them)
+      // (the Overview on a band page of its own; New Context to the Article
+      // Contents on a second)
       bandPages: n ? (function () {
         const band = sections.slice(0, n);
-        let c = band.findIndex((e) => e.id === 'structure');
+        let c = band.findIndex((e) => e.id === 'new-context');
+        if (c < 0) c = band.findIndex((e) => e.id === 'structure');
         if (c < 0) c = band.findIndex((e) => e.id === 'contents');
         return c > 0 ? [html(band.slice(0, c)), html(band.slice(c))] : [html(band)];
       })() : [],
