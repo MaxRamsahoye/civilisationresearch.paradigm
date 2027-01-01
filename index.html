@@ -62,8 +62,15 @@
         if (localStorage.getItem('crp.overviewStyle') === 'lines') document.documentElement.classList.add('overview-lines');
         // the loading screen on the band colour: the default
         if (localStorage.getItem('crp.loaderColour') !== 'page') document.documentElement.classList.add('loader-band');
-        // the cover's hairlines (l): off by default
-        if (localStorage.getItem('crp.coverLines') === 'on') document.documentElement.classList.add('cover-lines');
+        // the cover's hairlines (l), chosen for each band colour: on by
+        // default on the white band (where nothing else divides its parts),
+        // off on the others
+        window.applyCoverLines = function () {
+          var root = document.documentElement, b = ['green', 'black', 'white'].filter(function (x) { return root.classList.contains('band-' + x); })[0] || 'green';
+          var v = null; try { v = localStorage.getItem('crp.coverLines.' + b); } catch (e) {}
+          root.classList.toggle('cover-lines', v ? v === 'on' : b === 'white');
+        };
+        window.applyCoverLines();
       } catch (e) {}
     })();
   </script>
@@ -4380,6 +4387,7 @@
         BANDS.forEach(function (b) { if (b) root.classList.remove('band-' + b); });
         if (next) root.classList.add('band-' + next);
         try { localStorage.setItem('crp.bandColour', next); } catch (err) {}
+        if (window.applyCoverLines) window.applyCoverLines();
       }
 
       function toggleColour() {
@@ -4409,10 +4417,11 @@
       }
 
 
-      // l switches the cover's hairlines on and off
+      // l switches the cover's hairlines on and off (for the band colour in use)
       function toggleCoverLines() {
         var on = root.classList.toggle('cover-lines');
-        try { localStorage.setItem('crp.coverLines', on ? 'on' : 'off'); } catch (err) {}
+        var b = ['green', 'black', 'white'].filter(function (x) { return root.classList.contains('band-' + x); })[0] || 'green';
+        try { localStorage.setItem('crp.coverLines.' + b, on ? 'on' : 'off'); } catch (err) {}
       }
 
       var SHORTCUTS = { b: cycleBand, c: toggleColour, d: toggleDesign, f: toggleSerifHeadings, h: toggleOverviewLines, l: toggleCoverLines };

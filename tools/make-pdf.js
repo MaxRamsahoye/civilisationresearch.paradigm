@@ -32,30 +32,41 @@ const CSS = `
     @bottom-left { content: 'civilisationalparadigm'; padding-left: 24mm; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: #167e49; vertical-align: middle; }
     @bottom-right { content: counter(page); padding-right: 24mm; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: #777; vertical-align: middle; }
   }
-  @page :first {
-    @top-right { content: 'Civilisational\\A Paradigm'; white-space: pre; font-family: 'IBM Plex Sans', sans-serif; font-weight: 500; font-size: 10pt; line-height: 1.15; letter-spacing: 0.06em; text-transform: uppercase; text-align: right; vertical-align: bottom; padding-bottom: 2mm; padding-right: 24mm; color: #000; }
-  }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { margin: 0; padding: 0 24mm; font-family: 'ET Bembo', Georgia, serif; font-size: 13.5pt; line-height: 1.42; color: #000; }
   a { color: #167e49; text-decoration: none; }
   .amp { font-style: normal; }
-  /* the title on a page of its own, a little below the middle */
-  .title-page { padding-top: 92mm; break-after: page; }
-  /* set as on the site, in proportion: the author in grey IBM Plex, the
-     title in Inter Bold (its second line the width of the text), the
-     subtitle in semibold ET Bembo */
-  .author { margin: 0 0 18pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; color: #8c8c8c; }
+  /* the first page as the site's cover: edge to edge in the band's midnight
+     green, the site's name in its top left corner; the author, the title
+     and the subtitle a block centred on the page, their text left-aligned;
+     along its foot, in the darker shade, the three parts the subtitle names */
+  @page cover { margin: 0; background: #0a2d1b; @bottom-left { content: none; } @bottom-right { content: none; } }
+  .title-page {
+    page: cover; break-after: page; position: relative;
+    box-sizing: border-box; height: 296.5mm; margin: 0 -24mm; padding: 0 24mm 44mm;
+    display: flex; flex-direction: column; justify-content: center;
+    background: #0a2d1b; color: #fbf6ec;
+  }
+  .cover-name { position: absolute; top: 12mm; left: 12mm; margin: 0; font-family: 'IBM Plex Sans', sans-serif; font-weight: 500; font-size: 10pt; line-height: 1.15; letter-spacing: 0.06em; text-transform: uppercase; }
+  .cover-block { width: fit-content; max-width: 150mm; margin: 0 auto; }
+  .author { margin: 0 0 26pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; color: #b7bdae; }
   .author a { color: inherit; }
   /* the hover note after the author's name: its asterisk kept, its text a
      small line beneath, as the page's note box cannot be shown */
-  .hover-note-mark { margin-left: 1pt; font-size: 0.8em; vertical-align: super; line-height: 0; color: #167e49; }
-  .hover-note-text { display: block; margin-top: 4pt; font-size: 8pt; color: #8c8c8c; }
-  .hover-note-text::before { content: '*'; color: #167e49; }
+  .hover-note-mark { margin-left: 1pt; font-size: 0.8em; vertical-align: super; line-height: 0; color: #8dd9aa; }
+  .hover-note-text { display: block; margin-top: 4pt; font-size: 8pt; color: #b7bdae; }
+  .hover-note-text::before { content: '*'; color: #8dd9aa; }
   /* (the status on the author line is for the page alone) */
   .article-status, .article-status-sep { display: none; }
-  h1 { margin: 0 0 14pt; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 29pt; line-height: 1.08; }
+  h1 { margin: 0 0 22pt; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.025em; font-size: 36pt; line-height: 1; }
   h1 .title-line { display: block; white-space: nowrap; }
-  .subtitle { margin: 0; font-weight: 600; font-size: 14.5pt; line-height: 1.3; }
+  .subtitle { margin: 0; max-width: 140mm; font-weight: 400; font-size: 16pt; line-height: 1.3; }
+  .cover-strip { position: absolute; left: 0; right: 0; bottom: 0; height: 44mm; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #092617; }
+  .cover-part { display: flex; flex-direction: column; padding: 9mm 6mm 0; }
+  .cover-part:first-child { padding-left: 12mm; }
+  .cover-num { font-family: 'IBM Plex Sans', sans-serif; font-size: 7.5pt; letter-spacing: 0.1em; color: #8dd9aa; }
+  .cover-label { margin-top: 5pt; font-style: italic; font-size: 19pt; line-height: 1.1; }
+  .cover-note { margin-top: 3pt; font-size: 10.5pt; line-height: 1.3; color: #e0e3da; }
   section { margin: 0 0 8pt; }
   /* the rule above Meta and Macro: in the link green, edge to edge */
   section.divided { position: relative; margin-top: 22pt; padding-top: 22pt; }
@@ -149,7 +160,8 @@ const CSS = `
       author: q('.article-author').innerHTML,
       title: title.innerHTML,
       titleText: q('.article-title').textContent.replace(/\s+/g, ' ').trim(),
-      subtitle: q('.article-subtitle').innerHTML,
+      subtitle: q('.article-subtitle').innerHTML.replace('macro-scale', '<span style="white-space: nowrap">macro-scale</span>'),
+      strip: q('.cover-strip') ? q('.cover-strip').innerHTML.replace(/cover-name/g, 'cover-label') : '',
       // the Overview and the sections after it in the band, on one page
       bandPages: n ? [html(sections.slice(0, n))] : [],
       rest: html(sections.slice(n)),
@@ -159,12 +171,13 @@ const CSS = `
     '<title>' + parts.titleText + '</title>' +
     '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@700&display=swap" rel="stylesheet">' +
     '<style>' + CSS + '</style></head><body>' +
-    '<div class="title-page"><p class="author">' + parts.author + '</p><h1>' + parts.title + '</h1><p class="subtitle">' + parts.subtitle + '</p></div>' +
+    '<div class="title-page"><p class="cover-name">Civilisational<br>Paradigm</p><div class="cover-block"><p class="author">' + parts.author + '</p><h1>' + parts.title + '</h1><p class="subtitle">' + parts.subtitle + '</p></div>' +
+    (parts.strip ? '<div class="cover-strip">' + parts.strip + '</div>' : '') + '</div>' +
     parts.bandPages.map((h) => '<div class="band-page">' + h + '</div>').join('') +
     parts.rest.replace('<section', '<section class="article-start"') + '</body></html>';
   await page.setContent(doc, { waitUntil: 'load', timeout: 20000 }).catch(() => page.setContent(doc, { waitUntil: 'domcontentloaded' }));
   // the margins' type is not in the page itself, so load it by name
-  await page.evaluate(() => Promise.all(['400 8pt "IBM Plex Sans"', '500 10pt "IBM Plex Sans"', '700 29pt "Inter"'].map((f) => document.fonts.load(f))).then(() => document.fonts.ready));
+  await page.evaluate(() => Promise.all(['400 8pt "IBM Plex Sans"', '500 10pt "IBM Plex Sans"', '700 36pt "Inter"'].map((f) => document.fonts.load(f))).then(() => document.fonts.ready));
   await page.pdf({
     path: OUT,
     format: 'A4',
