@@ -93,11 +93,12 @@ const CSS = `
   .band-page a { color: inherit; text-decoration: underline; text-underline-offset: 2pt; }
   /* (the contents are links, but read as a plain list) */
   .band-page #contents a { text-decoration: none; }
-  .band-page #contents .live-list.contents-after { columns: 1; margin-top: 8pt; }
+  .band-page #contents .live-list.contents-after { columns: 1; margin-top: 10pt; }
   /* a little smaller than the article's text, so that the Overview keeps to its page */
   .band-page { font-size: 10.8pt; line-height: 1.32; }
   .band-page h2 { font-size: 17pt; }
   .band-page section + section { margin-top: 12pt; }
+  .band-page #structure + #contents { margin-top: 26pt; }
   .band-page h2 { margin-top: 0; }
   .band-page p + h2 { margin-top: 11pt; }
   .band-page section > :last-child { margin-bottom: 0; }
@@ -119,10 +120,13 @@ const CSS = `
   .live-sub { margin: 4pt 0 0; }
   .live-sub li::before { content: '\\25CB\\00a0\\00a0'; font-size: 0.75em; vertical-align: 0.1em; }
   #contents .live-list:not(.live-sub) { font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5pt; }
-  /* the Contents in three columns, a group to each, as on the site */
-  #contents .live-list:not(.live-sub) { columns: 3; column-gap: 8mm; }
+  /* the Contents on a page of its own (with the Structure), down a single column */
+  #contents .live-list:not(.live-sub) { columns: 1; font-size: 12.5pt; }
+  #contents .live-list:not(.live-sub) > li { margin-bottom: 10pt; }
+  #contents .live-sub { margin-top: 6pt; }
+  #contents .live-sub li { margin-bottom: 4pt; }
   #contents .live-list:not(.live-sub) > li { break-inside: avoid; }
-  #contents .live-sub { font-size: 9pt; }
+  #contents .live-sub { font-size: 10.5pt; }
   hr { border: 0; border-top: 0.75pt solid #999; margin: 16pt 0; }
   /* See also lines in IBM Plex Sans */
   p.see-also { font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; }
@@ -160,7 +164,14 @@ const CSS = `
       subtitle: q('.article-subtitle').innerHTML.replace('macro-scale', '<span style="white-space: nowrap">macro-scale</span>'),
       strip: q('.cover-strip') ? q('.cover-strip').innerHTML.replace(/cover-name/g, 'cover-label') : '',
       // the Overview and the sections after it in the band, on one page
-      bandPages: n ? [html(sections.slice(0, n))] : [],
+      // (the Paradigm Structure and the Article Contents on a band page of
+      // their own, after them)
+      bandPages: n ? (function () {
+        const band = sections.slice(0, n);
+        let c = band.findIndex((e) => e.id === 'structure');
+        if (c < 0) c = band.findIndex((e) => e.id === 'contents');
+        return c > 0 ? [html(band.slice(0, c)), html(band.slice(c))] : [html(band)];
+      })() : [],
       rest: html(sections.slice(n)),
     };
   });
