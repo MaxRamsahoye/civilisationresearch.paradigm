@@ -63,6 +63,27 @@ extra = """
     .th-lead { margin: 40px 0 8px; }
     .th-lead p { color: var(--canvas-ink); }
     .th-entry { margin: 36px 0 0; }
+    /* the panel beneath the diagram: the quadrant hovered (or tapped, or
+       focused) shows its entry, systems theory to begin with; the entries
+       share one place, so the panel keeps the height of the longest */
+    .th-panel.js {
+      display: grid;
+      margin-top: 8px;
+    }
+    .th-panel.js .th-entry {
+      grid-area: 1 / 1;
+      margin: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+    }
+    .th-panel.js .th-entry.is-active {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.25s ease;
+    }
+    .th-q.is-active { background: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
+    .th-lead { border-top: 1px solid color-mix(in srgb, var(--link-blue) 35%, transparent); padding-top: 32px; }
     .th-entry h3 { margin: 0 0 10px; }
     .th-entry p {
       margin: 0 0 14px;
@@ -141,10 +162,20 @@ extra = """
       width: 184px;
       height: 184px;
       margin: -92px 0 0 -92px;
+      box-sizing: border-box;
+      border: 1px solid color-mix(in srgb, var(--link-blue) 55%, transparent);
       border-radius: 50%;
-      background: var(--band-bg);
-      color: var(--inverse-ink);
-      box-shadow: 0 0 0 9px var(--canvas-bg);
+      /* a solid face, with the cross carried a little way in past the ring
+         (so a lit quadrant's tint stays outside it) */
+      --ring-in: 14px;
+      --cross: color-mix(in srgb, var(--link-blue) 55%, var(--canvas-bg));
+      background:
+        linear-gradient(var(--cross), var(--cross)) left center / var(--ring-in) 1px no-repeat,
+        linear-gradient(var(--cross), var(--cross)) right center / var(--ring-in) 1px no-repeat,
+        linear-gradient(var(--cross), var(--cross)) center top / 1px var(--ring-in) no-repeat,
+        linear-gradient(var(--cross), var(--cross)) center bottom / 1px var(--ring-in) no-repeat,
+        var(--canvas-bg);
+      color: var(--canvas-ink);
       font-family: 'IBM Plex Sans', sans-serif;
       font-size: 18px;
       font-weight: 500;
@@ -163,7 +194,7 @@ extra = """
       .th-q { min-height: 200px; padding: 18px 16px; }
       .th-q-name { font-size: 22px; }
       .th-q-gloss { display: none; }
-      .th-q-core { width: 96px; height: 96px; margin: -48px 0 0 -48px; font-size: 12px; box-shadow: 0 0 0 5px var(--canvas-bg); }
+      .th-q-core { width: 96px; height: 96px; margin: -48px 0 0 -48px; font-size: 12px; --ring-in: 9px; }
     }
 
     @media (max-width: 600px) {
@@ -185,10 +216,10 @@ og = '''  <title>Theory — Civilisational Paradigm</title>
 
 # the four theories, in the diagram's reading order, beneath it and the definition
 THEORIES = ['systems-theory', 'evolutionary-theory', 'game-theory', 'critical-theory']
-body = ['      <section class="rl-section th-theories" id="unification">\n']
+body = ['      <section class="rl-section th-theories th-panel" id="unification" aria-live="polite">\n']
 for k in THEORIES:
     et, eh = entry(k)
-    body.append('        <div class="th-entry" id="%s">\n          <h3><a href="#%s">%s</a></h3>\n          %s\n        </div>\n' % (k, k, et, eh))
+    body.append('        <div class="th-entry%s" id="%s">\n          <h3><a href="#%s">%s</a></h3>\n          %s\n        </div>\n' % (' is-active' if k == THEORIES[0] else '', k, k, et, eh))
 body.append('      </section>\n')
 
 page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body class="th-page">\n' + '''  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
@@ -206,10 +237,10 @@ page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body cla
     </div>
 
     <div class="rl-main">
-''' + DIAGRAM + '''        <div class="th-lead">
+''' + DIAGRAM + ''.join(body) + '''        <div class="th-lead">
           ''' + lead + '''
         </div>
-''' + ''.join(body) + '''    </div>
+    </div>
   </main>
 
   <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
@@ -228,6 +259,27 @@ page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body cla
   </script>
 
   <a class="site-title" href="../">Civilisational<br>Paradigm</a>
+  <script>
+    // the diagram chooses the entry in the panel beneath it: hovering,
+    // focusing or tapping a quadrant shows its theory
+    (function () {
+      var panel = document.querySelector('.th-panel');
+      var quads = document.querySelectorAll('.th-q');
+      if (!panel || !quads.length) return;
+      panel.classList.add('js');
+      function show(id) {
+        Array.prototype.forEach.call(panel.querySelectorAll('.th-entry'), function (e) { e.classList.toggle('is-active', e.id === id); });
+        Array.prototype.forEach.call(quads, function (q) { q.classList.toggle('is-active', q.getAttribute('href') === '#' + id); });
+      }
+      Array.prototype.forEach.call(quads, function (q) {
+        var id = q.getAttribute('href').slice(1);
+        q.addEventListener('mouseenter', function () { show(id); });
+        q.addEventListener('focus', function () { show(id); });
+        q.addEventListener('click', function (e) { e.preventDefault(); show(id); });
+      });
+      show(quads[0].getAttribute('href').slice(1));
+    })();
+  </script>
 ''' + js + '</body>\n</html>\n'
 import os; os.makedirs(repo + '/theory', exist_ok=True)
 open(repo + '/theory/index.html', 'w').write(page)
