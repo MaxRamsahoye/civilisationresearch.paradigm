@@ -60,6 +60,8 @@
         if (localStorage.getItem('crp.cover') !== 'off') document.documentElement.classList.add('cover');
         // the Overview's shaded band is the default; h switches to dividing lines
         if (localStorage.getItem('crp.overviewStyle') === 'lines') document.documentElement.classList.add('overview-lines');
+        // the loading screen on the band colour: the default
+        if (localStorage.getItem('crp.loaderColour') !== 'page') document.documentElement.classList.add('loader-band');
         // the cover's hairlines (l): off by default
         if (localStorage.getItem('crp.coverLines') === 'on') document.documentElement.classList.add('cover-lines');
       } catch (e) {}
@@ -641,6 +643,19 @@
 
     .loader-fill {
       stroke: var(--link);
+    }
+
+    /* the band colour type (the light theme's default with the cover): the
+       loading screen on the band colour, its tiles in the band's ink, turning
+       the band's accent once the page is ready, so that it gives straight on
+       to the cover; localStorage['crp.loaderColour'] = 'page' keeps the
+       page's own colours */
+    html.cover.loader-band:not([data-theme]) .loader {
+      --canvas-bg: var(--inverse-bg);
+      --canvas-ink: var(--inverse-ink);
+      --canvas-track-tint: color-mix(in srgb, var(--inverse-ink) 15%, transparent);
+      --link-blue: var(--inverse-link);
+      --link: var(--inverse-link);
     }
 
     .loader.loader-stacking > svg:not(.loader-grid) {
