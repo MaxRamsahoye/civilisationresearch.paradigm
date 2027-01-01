@@ -2743,6 +2743,12 @@
     }
 
     /* the strip's lines again, above and below each darker band */
+    /* (and one where the band ends) */
+    html.cover:not(.overview-lines) .in-band:not(:has(+ section.in-band))::before {
+      box-sizing: border-box;
+      border-bottom: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
+    }
+
     html.cover:not(.overview-lines) .in-band.band-alt::before {
       box-sizing: border-box;
       border-top: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
