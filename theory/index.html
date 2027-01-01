@@ -300,6 +300,10 @@
     @keyframes th-in { from { opacity: 0; } to { opacity: 1; } }
     .th-q.is-active { background: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
     .th-q-core.is-active { --canvas-bg-core: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
+    /* (the one clicked stays chosen, in a darker shade, until the next click;
+       hovering still shows the others meanwhile) */
+    .th-q.is-locked, .th-q.is-locked:hover { background: color-mix(in srgb, var(--link-blue) 18%, var(--canvas-bg)); }
+    .th-q-core.is-locked { --canvas-bg-core: color-mix(in srgb, var(--link-blue) 18%, var(--canvas-bg)); }
     .th-lead { border-top: 1px solid color-mix(in srgb, var(--link-blue) 35%, transparent); padding-top: 32px; }
     .th-entry h3 { margin: 0 0 10px; }
     .th-entry p {
@@ -486,28 +490,40 @@
 
   <a class="site-title" href="../">Civilisational<br>Paradigm</a>
   <script>
-    // the diagram chooses the entry in the panel beneath it: hovering,
-    // focusing or tapping a quadrant shows its theory
+    // the diagram chooses the entry in the panel beneath it: hovering or
+    // focusing a quadrant shows its entry; clicking (or tapping) one locks
+    // it in, darker, until the next click, and leaving the diagram returns
+    // the panel to it
     (function () {
       var panel = document.querySelector('.th-panel');
+      var fig = document.querySelector('.th-quad');
       var quads = document.querySelectorAll('.th-q, .th-q-core');
-      if (!panel || !quads.length) return;
+      if (!panel || !fig || !quads.length) return;
       panel.classList.add('js');
+      var each = function (list, f) { Array.prototype.forEach.call(list, f); };
+      var locked;
       function show(id) {
-        Array.prototype.forEach.call(panel.querySelectorAll('.th-entry'), function (e) { e.classList.toggle('is-active', e.id === id); });
-        Array.prototype.forEach.call(quads, function (q) { q.classList.toggle('is-active', q.getAttribute('href') === '#' + id); });
+        each(panel.querySelectorAll('.th-entry'), function (e) { e.classList.toggle('is-active', e.id === id); });
+        each(quads, function (q) { q.classList.toggle('is-active', q.getAttribute('href') === '#' + id); });
       }
-      Array.prototype.forEach.call(quads, function (q) {
+      function lock(id) {
+        locked = id;
+        each(quads, function (q) { q.classList.toggle('is-locked', q.getAttribute('href') === '#' + id); });
+        show(id);
+      }
+      each(quads, function (q) {
         var id = q.getAttribute('href').slice(1);
         q.addEventListener('mouseenter', function () { show(id); });
         q.addEventListener('focus', function () { show(id); });
-        q.addEventListener('click', function (e) { e.preventDefault(); show(id); });
+        q.addEventListener('click', function (e) { e.preventDefault(); lock(id); });
       });
+      fig.addEventListener('mouseleave', function () { show(locked); });
+      fig.addEventListener('focusout', function (e) { if (!fig.contains(e.relatedTarget)) show(locked); });
       // (the definition, the centre's, to begin with)
-      show('civilisation-theory');
+      lock("civilisation-theory");
     })();
   </script>
   <script src="../assets/site.js?v=299a9a6d" data-base="../"></script>
-  <script src="../assets/tools.js?v=baeda6f9"></script>
+  <script src="../assets/tools.js?v=e38886e7"></script>
 </body>
 </html>

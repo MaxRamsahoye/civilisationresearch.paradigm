@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Civilisation Research Paradigm: civilisational mechanics, design, transition and alignment.">
+  <link id="favicon-ico" rel="icon" href="../favicon/favicon-light.ico?v=grid3" sizes="32x32">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32-light.png?v=grid3">
+  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="../favicon/favicon-192-light.png?v=grid3">
+  <link id="favicon-apple" rel="apple-touch-icon" href="../favicon/apple-touch-icon-light.png?v=grid3">
+  <link id="favicon-svg" rel="icon" type="image/svg+xml" href="../favicon/favicon-light.svg?v=grid3">
+  <script>
+    try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        // a refresh always lands at the top of the page, even with a section in the address
+        var navType = (performance.getEntriesByType && (performance.getEntriesByType('navigation')[0] || {}).type) || '';
+        if (navType === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+        if (navType === 'reload') window.addEventListener('load', function () { window.scrollTo(0, 0); });
+    } catch (e) {}
+    try {
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      // arriving from another page of this site (its own folder: another site may share the address), or a refresh, or back/forward: fade in
+      var fromSite = false;
+      try { fromSite = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL('../', location.href)); } catch (e) {}
+      // browsers with cross-document view transitions crossfade between pages
+      // themselves; the others fade out and in (and so does a refresh)
+      var vt = 'CSSViewTransitionRule' in window;
+      if (vt) document.documentElement.classList.add('vt');
+      if ((fromSite || (navEntry && navEntry.type !== 'navigate')) && (!vt || (navEntry && navEntry.type === 'reload'))) document.documentElement.classList.add('page-entering');
+    } catch (e) {}
+    try {
+      // no theme chosen yet: follow the system setting
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('crp.theme');
+      // a theme chosen with t holds only until the system setting changes
+      if (t && localStorage.getItem('crp.themeSystem') !== sys) { t = null; localStorage.removeItem('crp.theme'); }
+      t = t || sys;
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('crp.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
+      if (localStorage.getItem('crp.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+      // the band colour (b): midnight green by default, or sepia, midnight blue or black
+      var band = localStorage.getItem('crp.bandColour') || 'green';
+      if (band === 'purple') band = 'green';
+      if (band !== 'black' && band !== 'white') band = 'green'; document.documentElement.classList.add('band-' + band);
+    } catch (e) {}
+  </script>
+  <title>Paradigm — Civilisational Paradigm</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Civilisational Paradigm">
+  <meta property="og:title" content="Civilisation Research Paradigm">
+  <meta property="og:description" content="The Civilisation Research Paradigm: civilisational mechanics, design, transition and alignment.">
+  <meta property="og:url" content="https://maxramsahoye.github.io/civilisationresearch.paradigm/paradigm/">
+  <meta property="og:image" content="https://maxramsahoye.github.io/civilisationresearch.paradigm/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../assets/site.css?v=f67481e9" rel="stylesheet">
+  <style>
+    /* the reading list: a band at the top with the epigraph, title and
+       subtitle, then the list by section, each entry its linked title with
+       the author, venue and year beneath; a reading under another is set in */
+    .site-footer { display: none !important; }
+
+    /* (the site's name pinned in the top-right corner, as on the PDF page) */
+    .site-title,
+    body.footer-in-view .site-title {
+      position: fixed; z-index: 10; top: 32px; right: 40px; left: auto; bottom: auto;
+      margin: 0; text-align: right; opacity: 1; pointer-events: auto;
+    }
+    @media (max-width: 960px) {
+      .site-title, body.footer-in-view .site-title { top: 26px; right: 24px; }
+    }
+    @media (max-width: 900px) {
+      .site-title, body.footer-in-view .site-title { position: absolute; }
+    }
+    @media (max-width: 600px) {
+      .site-title, body.footer-in-view .site-title { top: 22px; font-size: 15px; }
+    }
+
+    .rl-top {
+      background: var(--band-bg);
+      padding: 168px 24px 72px;
+    }
+    .rl-top-inner,
+    .rl-main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .rl-epigraph {
+      margin: 0 0 40px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .rl-epigraph cite {
+      display: block;
+      margin-top: 6px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-style: normal;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+    .rl-top .page-title {
+      margin: 0 0 16px;
+    }
+    .rl-top .page-intro {
+      margin: 0 0 40px;
+    }
+    .rl-count {
+      margin: 0 0 14px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+    .rl-contents {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-rows: repeat(4, auto);
+      justify-content: start;
+      column-gap: 48px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .rl-contents li { break-inside: avoid; margin: 0 0 6px; padding-left: 1.3em; text-indent: -1.3em; }
+    .rl-contents li::before { content: '\2014\00a0\00a0'; }
+    .rl-contents a { color: inherit; text-decoration: none; }
+    .rl-contents a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .rl-contents li:nth-child(-n+4) { grid-column: 1; }   /* the four Civilisational sections */
+    .rl-contents li:nth-child(n+5):nth-child(-n+7) { grid-column: 2; }   /* the three meta- sections */
+    .rl-contents li:nth-child(n+8) { grid-column: 3; }   /* the two macro- sections and CRI */
+    .rl-contents li:nth-child(4n+1) { grid-row: 1; } .rl-contents li:nth-child(2), .rl-contents li:nth-child(6), .rl-contents li:nth-child(9) { grid-row: 2; } .rl-contents li:nth-child(3), .rl-contents li:nth-child(7), .rl-contents li:nth-child(10) { grid-row: 3; } .rl-contents li:nth-child(4) { grid-row: 4; }
+    .rl-contents .rl-n { opacity: 0.6; font-variant-numeric: tabular-nums; }
+    @media (max-width: 760px) {
+      .rl-contents { grid-template-rows: none; }
+      .rl-contents li { grid-column: 1 !important; grid-row: auto !important; }
+      .rl-contents li:nth-child(4), .rl-contents li:nth-child(7) { margin-bottom: 18px; }
+    }
+
+    .rl-main {
+      padding: 24px 24px 96px;
+      box-sizing: content-box;
+    }
+
+    /* the CRI articles in the band's colour, edge to edge, as the top band */
+    .rl-band {
+      background: var(--band-bg);
+      padding: 8px 24px 112px;
+    }
+    .rl-band-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .rl-band .rl-title { color: var(--canvas-ink); }
+    /* the corner name and up arrow take the band's colours over it too */
+    html:not([data-theme]) :is(.site-title, .scroll-top-btn).over-rl-band {
+      --canvas-ink: var(--inverse-ink);
+      color: var(--inverse-ink);
+    }
+    .rl-section {
+      scroll-margin-top: 40px;
+    }
+    .rl-section h2 {
+      margin: 64px 0 8px;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.2;
+      font-synthesis: none;
+      -webkit-text-stroke: 0.7px currentColor;
+    }
+    .rl-section h2 a { color: inherit; text-decoration: none; }
+    /* a subheading within a section, as the article's labels */
+    .rl-section h3 {
+      margin: 40px 0 0;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      scroll-margin-top: 40px;
+    }
+    .rl-section h3 a { color: inherit; text-decoration: none; }
+    .rl-note {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.4;
+      color: var(--canvas-ink);
+    }
+    .rl-list,
+    .rl-children {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .rl-list { margin-top: 20px; }
+    .rl-entry {
+      margin: 0 0 20px;
+      padding-left: 1.3em;
+      text-indent: -1.3em;
+    }
+    .rl-entry::before {
+      content: '\2014\00a0\00a0';
+      color: var(--link-blue);
+    }
+    .rl-entry > * { text-indent: 0; }
+    .rl-children { margin-top: 14px; }
+    .rl-entry.rl-sub { margin-bottom: 14px; }
+    .rl-entry.rl-sub::before {
+      content: '\25CB\00a0\00a0';
+      font-size: 0.7em;
+      vertical-align: 0.15em;
+    }
+    .rl-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.35;
+      color: var(--canvas-ink);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--link-blue) 60%, transparent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .rl-title:hover { color: var(--link-blue); text-decoration-color: currentColor; }
+    .rl-title-plain { text-decoration: none; }
+    .rl-sub .rl-title { font-size: 19px; }
+    .rl-meta {
+      display: block;
+      margin-top: 8px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--canvas-ink);
+    }
+    .rl-meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    @media (max-width: 600px) {
+      .rl-top { padding-top: 120px; }
+      .rl-title { font-size: 19px; }
+      .rl-sub .rl-title { font-size: 17px; }
+      .rl-section h2 { font-size: 26px; }
+    }
+
+    /* the theory page: the entry's definition in the top band, then its
+       terms by section, each with its own entry from the map */
+    .th-lead p {
+      margin: 0 0 18px;
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.4;
+    }
+    .th-lead a, .th-entry a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    /* no band at the top here: the corner controls and the top menu keep
+       the page's own colours, not the band's */
+    html[class] body.th-page :is(.back-arrow, .theme-toggle, .top-nav) {
+      --canvas-ink: inherit;
+      --muted: inherit;
+      --link-blue: inherit;
+      --track-tint: inherit;
+      --selection-bg: inherit;
+    }
+    .th-top { padding: 168px 24px 0; }
+    .th-top .page-title { margin: 0; }
+    /* (the title's left edge on the diagram's) */
+    .th-top .rl-top-inner { max-width: min(1000px, 100vw - 48px); }
+    .th-lead { margin: 40px 0 8px; }
+    .th-lead p { color: var(--canvas-ink); }
+    .th-entry { margin: 36px 0 0; }
+    /* the panel beneath the diagram: the quadrant hovered (or tapped, or
+       focused) shows its entry, the definition (the centre's) to begin
+       with; the panel takes the length of the entry shown, and the
+       quadrants' light green across the diagram's width, its text kept to
+       the reading column */
+    .th-panel {
+      --quad-w: min(1000px, 100vw - 48px);
+      width: var(--quad-w);
+      box-sizing: border-box;
+      margin: 96px 0 0 calc(50% - var(--quad-w) / 2);
+      padding: 40px max(22px, (var(--quad-w) - 760px) / 2) 44px;
+      background: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg));
+    }
+    .th-panel .th-entry:first-child { margin-top: 0; }
+    .th-panel.js .th-entry {
+      display: none;
+      margin: 0;
+    }
+    .th-panel.js .th-entry.is-active {
+      display: block;
+      animation: th-in 0.25s ease;
+    }
+    .th-panel .th-entry > :last-child { margin-bottom: 0; }
+    @keyframes th-in { from { opacity: 0; } to { opacity: 1; } }
+    .th-q.is-active { background: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
+    .th-q-core.is-active { --canvas-bg-core: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
+    /* (the one clicked stays chosen, in a darker shade, until the next click;
+       hovering still shows the others meanwhile) */
+    .th-q.is-locked, .th-q.is-locked:hover { background: color-mix(in srgb, var(--link-blue) 18%, var(--canvas-bg)); }
+    .th-q-core.is-locked { --canvas-bg-core: color-mix(in srgb, var(--link-blue) 18%, var(--canvas-bg)); }
+    .th-lead { border-top: 1px solid color-mix(in srgb, var(--link-blue) 35%, transparent); padding-top: 32px; }
+    .th-entry h3 { margin: 0 0 10px; }
+    .th-entry p {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--canvas-ink);
+    }
+    .th-entry a { text-decoration-color: color-mix(in srgb, var(--link-blue) 60%, transparent); }
+    .th-entry a:hover { color: var(--link-blue); text-decoration-color: currentColor; }
+    .th-source {
+      margin: 72px 0 0;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .th-source a { color: inherit; text-underline-offset: 3px; }
+    /* the quadrant diagram: four cells, a hairline cross between them (no frame), and
+       civilisation theory in a circle where they meet */
+    .th-quad {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      /* wider than the text column, centred on it */
+      --quad-w: min(1000px, 100vw - 48px);
+      width: var(--quad-w);
+      box-sizing: border-box;
+      margin: 48px 0 16px calc(50% - var(--quad-w) / 2);
+      /* (only the cross between the cells: no outer lines) */
+      background: color-mix(in srgb, var(--link-blue) 55%, transparent);
+    }
+    .th-q {
+      display: flex;
+      flex-direction: column;
+      min-height: 270px;
+      padding: 34px 38px;
+      background: var(--canvas-bg);
+      color: var(--canvas-ink);
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .th-q:hover { background: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
+    /* (the right-hand cells read from the right, the lower ones from the foot,
+       so each theory sits in its outer corner, clear of the centre) */
+    .th-q2, .th-q4 { align-items: flex-end; text-align: right; }
+    .th-q3, .th-q4 { justify-content: flex-end; }
+    .th-q-tag {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--link-blue);
+    }
+    .th-q-name {
+      margin: 8px 0 12px;
+      font-family: var(--serif);
+      font-size: 34px;
+      font-style: italic;
+      line-height: 1.15;
+    }
+    .th-q-gloss {
+      max-width: 300px;
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+    .th-q-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 184px;
+      height: 184px;
+      margin: -92px 0 0 -92px;
+      box-sizing: border-box;
+      border: 2px solid color-mix(in srgb, var(--link-blue) 55%, transparent);
+      border-radius: 50%;
+      /* a solid face, with the cross carried a little way in past the ring
+         (so a lit quadrant's tint stays outside it) */
+      --ring-in: 14px;
+      --cross: color-mix(in srgb, var(--link-blue) 55%, var(--canvas-bg));
+      background:
+        linear-gradient(var(--cross), var(--cross)) left center / var(--ring-in) 2px no-repeat,
+        linear-gradient(var(--cross), var(--cross)) right center / var(--ring-in) 2px no-repeat,
+        linear-gradient(var(--cross), var(--cross)) center top / 2px var(--ring-in) no-repeat,
+        linear-gradient(var(--cross), var(--cross)) center bottom / 2px var(--ring-in) no-repeat,
+        var(--canvas-bg-core, var(--canvas-bg));
+      color: var(--canvas-ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: 0.04em;
+      text-align: center;
+      text-decoration: none;
+    }
+    @media (max-width: 900px) {
+      .th-q { min-height: 230px; padding: 26px 26px; }
+      .th-q-name { font-size: 28px; }
+      .th-q-gloss { font-size: 18px; max-width: 240px; }
+      .th-q-core { width: 150px; height: 150px; margin: -75px 0 0 -75px; font-size: 16px; }
+    }
+    @media (max-width: 600px) {
+      .th-q { min-height: 200px; padding: 18px 16px; }
+      .th-q-name { font-size: 22px; }
+      .th-q-gloss { display: none; }
+      .th-q-core { width: 96px; height: 96px; margin: -48px 0 0 -48px; font-size: 12px; --ring-in: 9px; }
+    }
+
+    @media (max-width: 600px) {
+      .th-lead p { font-size: 20px; }
+      .th-top { padding-top: 120px; }
+      .th-entry p { font-size: 18px; }
+    }
+  </style>
+</head>
+<body class="th-page">
+  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
+    <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
+      <path d="M10,10.5 L5,6"/>
+    </svg>
+  </a>
+
+  <main>
+    <div class="th-top">
+      <div class="rl-top-inner">
+        <h1 class="page-title"><a class="heading-link title-top" href="#">Civilisation Research Paradigm</a></h1>
+      </div>
+    </div>
+
+    <div class="rl-main">
+        <figure class="th-quad" aria-label="The civilisation research paradigm as civilisational mechanics, design, transition and alignment">
+          <a class="th-q th-q1" href="#civilisational-mechanics"><span class="th-q-tag">Dynamics</span><span class="th-q-name">Civilisational Mechanics</span><span class="th-q-gloss">How civilisation actually works &ndash; and how it generates crisis and risk</span></a>
+          <a class="th-q th-q2" href="#civilisation-design"><span class="th-q-tag">Structures</span><span class="th-q-name">Civilisation Design</span><span class="th-q-gloss">How the basic structures of civilisation can be designed as one system</span></a>
+          <a class="th-q th-q3" href="#civilisation-transition"><span class="th-q-tag">Path</span><span class="th-q-name">Civilisational Transition</span><span class="th-q-gloss">How to move from the present civilisation to a designed one</span></a>
+          <a class="th-q th-q4" href="#civilisation-alignment"><span class="th-q-tag">Values</span><span class="th-q-name">Civilisation Alignment</span><span class="th-q-gloss">How civilisation can be aligned with the wellbeing of people and planet</span></a>
+          <a class="th-q-core" href="#civilisation-research-paradigm"><span>Civilisation<br>Research<br>Paradigm</span></a>
+        </figure>
+      <section class="rl-section th-theories th-panel" id="unification" aria-live="polite">
+        <div class="th-entry is-active" id="civilisation-research-paradigm">
+          <h3><a href="#civilisation-research-paradigm">Civilisation Research Paradigm</a></h3>
+          <p>The <em>civilisation research paradigm</em> studies civilisation as a whole, through four frames: <em>civilisational mechanics</em> &ndash; how civilisation actually works, and how those mechanics generate crisis and risk; <em>civilisation design</em> &ndash; what could be built in its place; <em>civilisational transition</em> &ndash; the path from the one to the other; and <em>civilisation alignment</em> &ndash; aligning civilisation as a whole with the wellbeing of the people and the living world it depends on.</p>
+        </div>
+        <div class="th-entry" id="civilisational-mechanics">
+          <h3><a href="#civilisational-mechanics">Civilisational Mechanics</a></h3>
+          <p><em>Civilisational mechanics</em> is the study of how a civilisation actually works – the dynamics, incentives, feedback loops and structures that generate its behaviour over time – and of how those same mechanics produce crisis, risk and decline. Where civilisation design asks what could be built, civilisational mechanics asks what is already running, and why its outcomes so often escape anyone’s intentions.</p><p>The term is a conceptual engineering, derived from three sources. From <em>celestial mechanics</em>, the branch of physics that explains the motions of bodies under the forces acting on them, it takes the ambition of explaining a system’s trajectory from the forces that drive it. From <em>generative mechanisms</em> in critical realism – the underlying causal processes that produce observable patterns – it takes the insistence that what matters lies beneath the events: the structures that generate them. And from <em>civilisational dynamics</em> it takes its object: civilisation as a system whose behaviour unfolds over time.</p><p>A parallel framing is <em>world-system dynamics</em>, which joins <a href="https://maxramsahoye.github.io/civilisationtheory.map/#immanuel-wallerstein" target="_blank" rel="noopener">Immanuel Wallerstein</a>’s <em>world-system</em> to the <em>system dynamics</em> of complex systems theory (see <a href="https://maxramsahoye.github.io/civilisationtheory.map/#complex-world-system-dynamics" target="_blank" rel="noopener">complex world-system dynamics</a>). <em>Civilisational dynamics</em> is itself a term in current use: by the Centre for Research into the Dynamics of Civilisation at UCL, and by the Alignment of Complex Systems Research Group, whose work on “post-AGI civilisational dynamics” asks how civilisation will behave once advanced AI systems are among its agents.</p>
+        </div>
+        <div class="th-entry" id="civilisation-design">
+          <h3><a href="#civilisation-design">Civilisation Design</a></h3>
+          <p><em>Civilisation design</em> is the deliberate design of the basic structures of civilisation – its political economy (structure), cultural psychology (superstructure) and technology (infrastructure) – as one integrated system, rather than reform within the existing one. Because a change to one layer tends to be reabsorbed by the others, the three must be designed to be compatible, and the design must include a viable path of transition that avoids both destruction and dystopia along the way.</p><p>Drawing on a cybernetic lineage that runs through Buckminster Fuller, Stafford Beer and Jacque Fresco, civilisation design responds to the <a href="https://maxramsahoye.github.io/civilisationtheory.map/#metacrisis" target="_blank" rel="noopener">metacrisis</a> at the level of its causes, and aims at a <a href="https://maxramsahoye.github.io/civilisationtheory.map/#viable-life-world-system" target="_blank" rel="noopener">viable life-world-system</a>.</p>
+        </div>
+        <div class="th-entry" id="civilisation-transition">
+          <h3><a href="#civilisation-transition">Civilisational Transition</a></h3>
+          <p><em>Civilisation transition</em> is the process of moving from the present civilisation to a designed one: the path, rather than the destination, of <a href="https://maxramsahoye.github.io/civilisationtheory.map/#civilisation-design" target="_blank" rel="noopener">civilisation design</a>. A viable transition must remain functional at every stage, keeping people fed, housed and governed while the underlying structures change, and must avoid both failure modes of <a href="https://maxramsahoye.github.io/civilisationtheory.map/#existential-risk" target="_blank" rel="noopener">existential risk</a> along the way – collapse into destruction, or capture by concentrated power. Transition is therefore a design problem in its own right, rather than something that follows automatically from a good blueprint.</p>
+        </div>
+        <div class="th-entry" id="civilisation-alignment">
+          <h3><a href="#civilisation-alignment">Civilisation Alignment</a></h3>
+          <p><em>Civilisation alignment</em> is the problem of aligning civilisation as a whole – its economies, states, technologies and cultures – with the wellbeing of the people and the living world it depends on. It extends the question of <a href="https://maxramsahoye.github.io/civilisationtheory.map/#ai-alignment" target="_blank" rel="noopener">AI alignment</a> from a single artificial system to the larger system of which AI is only the newest part: markets, institutions and nation-states are themselves optimising processes that pursue proxies of value (profit, growth, power) and can drift away from the ends they were meant to serve.</p><p>Seen this way, a misaligned civilisation is one whose institutions reward what they were never meant to – short-term gain, unpriced harm, power for its own sake – and so drift towards outcomes no one chose. Aligning it means changing what the system rewards until it coincides with what is actually good – a problem that, unlike AI alignment, has been worked on for as long as there have been constitutions. See also <a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-great-alignment" target="_blank" rel="noopener">the great alignment</a>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
+    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+      <polygon points="14,9.078 20.328,18.922 14,15.969 7.672,18.922"/>
+    </svg>
+  </button>
+  <script>
+    // the up arrow, once the top band has scrolled away
+    (function () {
+      var up = document.querySelector('.scroll-top-btn');
+      function show() { up.classList.toggle('visible', window.scrollY > 600); }
+      window.addEventListener('scroll', show, { passive: true });
+      show();
+    })();
+  </script>
+
+  <a class="site-title" href="../">Civilisational<br>Paradigm</a>
+  <script>
+    // the diagram chooses the entry in the panel beneath it: hovering or
+    // focusing a quadrant shows its entry; clicking (or tapping) one locks
+    // it in, darker, until the next click, and leaving the diagram returns
+    // the panel to it
+    (function () {
+      var panel = document.querySelector('.th-panel');
+      var fig = document.querySelector('.th-quad');
+      var quads = document.querySelectorAll('.th-q, .th-q-core');
+      if (!panel || !fig || !quads.length) return;
+      panel.classList.add('js');
+      var each = function (list, f) { Array.prototype.forEach.call(list, f); };
+      var locked;
+      function show(id) {
+        each(panel.querySelectorAll('.th-entry'), function (e) { e.classList.toggle('is-active', e.id === id); });
+        each(quads, function (q) { q.classList.toggle('is-active', q.getAttribute('href') === '#' + id); });
+      }
+      function lock(id) {
+        locked = id;
+        each(quads, function (q) { q.classList.toggle('is-locked', q.getAttribute('href') === '#' + id); });
+        show(id);
+      }
+      each(quads, function (q) {
+        var id = q.getAttribute('href').slice(1);
+        q.addEventListener('mouseenter', function () { show(id); });
+        q.addEventListener('focus', function () { show(id); });
+        q.addEventListener('click', function (e) { e.preventDefault(); lock(id); });
+      });
+      fig.addEventListener('mouseleave', function () { show(locked); });
+      fig.addEventListener('focusout', function (e) { if (!fig.contains(e.relatedTarget)) show(locked); });
+      // (the definition, the centre's, to begin with)
+      lock("civilisation-research-paradigm");
+    })();
+  </script>
+  <script src="../assets/site.js?v=299a9a6d" data-base="../"></script>
+  <script src="../assets/tools.js?v=e38886e7"></script>
+</body>
+</html>

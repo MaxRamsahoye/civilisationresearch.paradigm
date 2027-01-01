@@ -1,6 +1,10 @@
-# Builds theory/index.html from civilisationtheory.map: the Civilisation Theory
-# entry's definition beneath a quadrant diagram of the four theories it unifies,
-# then their entries. Usage, from the repository:
+# Builds the quadrant pages from civilisationtheory.map: a diagram of four
+# entries around a centre, and a panel beneath it showing the one hovered (the
+# centre's definition to begin with).
+#   theory/    Civilisation Theory: systems, evolutionary, game, critical theory
+#   paradigm/  the Civilisation Research Paradigm: civilisational mechanics,
+#              design, transition, alignment
+# Usage, from the repository (builds both):
 #   python3 tools/make-theory.py <path to civilisationtheory.map/index.html> .
 import re, sys, html as H
 mp, repo = sys.argv[1], sys.argv[2]
@@ -13,33 +17,58 @@ def entry(k):
     t = re.search(r"title: '([^']+)'", e).group(1)
     h = re.search(r"html: '(.*)'\s*$", e, re.S).group(1)
     h = h.replace("\\'", "'")
+    # (an entry's html may be written as concatenated strings)
+    h = re.sub(r"'\s*\+\s*'", '', h)
     # links within the map go to the map, in a new tab
     h = re.sub(r'href="#([^"]+)"', lambda m: 'href="%s#%s" target="_blank" rel="noopener"' % (MAP, m.group(1)), h)
     return t, h
 
-_, lead = entry('civilisation-theory')
-# the quadrant diagram: the four theories around civilisation theory at the
-# centre, each quadrant linking to its entry below
-QUADS = [
-  ('systems-theory', 'Systems Theory', 'Wholes', 'How interacting parts give rise to behaviour that none of them has alone'),
-  ('evolutionary-theory', 'Evolutionary Theory', 'Change', 'How complex forms arise through variation, selection and inheritance'),
-  ('game-theory', 'Game Theory', 'Strategy', 'How the outcome for each actor depends on the choices of all the others'),
-  ('critical-theory', 'Critical Theory', 'Power &amp; Critique', 'How power and ideology can be subject to analysis and challenge'),
-]
-DIAGRAM = ('        <figure class="th-quad" aria-label="Civilisation theory as the unification of systems, evolutionary, game and critical theory">\n'
-  + ''.join('          <a class="th-q th-q%d" href="#%s"><span class="th-q-tag">%s</span><span class="th-q-name">%s</span><span class="th-q-gloss">%s</span></a>\n' % (i + 1, k, tag, t, g) for i, (k, t, tag, g) in enumerate(QUADS))
-  + '          <a class="th-q-core" href="#civilisation-theory"><span>Civilisation<br>Theory</span></a>\n        </figure>\n')
+PAGES = {
+  'theory': dict(
+    title='Civilisation Theory', tab='Theory', core='Civilisation<br>Theory', core_id='civilisation-theory',
+    desc='Civilisation Theory: a unification of theory applied at a civilisation-scale.',
+    aria='Civilisation theory as the unification of systems, evolutionary, game and critical theory',
+    lead=lambda: entry('civilisation-theory')[1],
+    quads=[
+      ('systems-theory', 'Systems Theory', 'Wholes', 'How interacting parts give rise to behaviour that none of them has alone'),
+      ('evolutionary-theory', 'Evolutionary Theory', 'Change', 'How complex forms arise through variation, selection and inheritance'),
+      ('game-theory', 'Game Theory', 'Strategy', 'How the outcome for each actor depends on the choices of all the others'),
+      ('critical-theory', 'Critical Theory', 'Power &amp; Critique', 'How power and ideology can be subject to analysis and challenge'),
+    ]),
+  'paradigm': dict(
+    title='Civilisation Research Paradigm', tab='Paradigm', core='Civilisation<br>Research<br>Paradigm', core_id='civilisation-research-paradigm',
+    desc='The Civilisation Research Paradigm: civilisational mechanics, design, transition and alignment.',
+    aria='The civilisation research paradigm as civilisational mechanics, design, transition and alignment',
+    lead=lambda: ('<p>The <em>civilisation research paradigm</em> studies civilisation as a whole, through four frames: '
+      '<em>civilisational mechanics</em> &ndash; how civilisation actually works, and how those mechanics generate crisis and risk; '
+      '<em>civilisation design</em> &ndash; what could be built in its place; '
+      '<em>civilisational transition</em> &ndash; the path from the one to the other; '
+      'and <em>civilisation alignment</em> &ndash; aligning civilisation as a whole with the wellbeing of the people and the living world it depends on.</p>'),
+    quads=[
+      ('civilisational-mechanics', 'Civilisational Mechanics', 'Dynamics', 'How civilisation actually works &ndash; and how it generates crisis and risk'),
+      ('civilisation-design', 'Civilisation Design', 'Structures', 'How the basic structures of civilisation can be designed as one system'),
+      ('civilisation-transition', 'Civilisational Transition', 'Path', 'How to move from the present civilisation to a designed one'),
+      ('civilisation-alignment', 'Civilisation Alignment', 'Values', 'How civilisation can be aligned with the wellbeing of people and planet'),
+    ]),
+}
 
-rd = open(repo + '/readings/index.html').read()
-head = rd[:rd.index('  <title>')].replace('<html lang="en" class="hide-scrollbar">', '<html lang="en">')
-head = head.replace('content="Civilisational: a reading list, and an entry into the civilisation research paradigm."',
-                    'content="Civilisation Theory: a unification of theory applied at a civilisation-scale."')
-style = rd[rd.index('  <style>'):rd.index('  </style>')]
-fonts = re.search(r'  <link rel="preconnect" href="https://fonts.googleapis.com">.*?rel="stylesheet">\n', rd, re.S).group(0)
-css = re.search(r'  <link href="../assets/site.css\?v=[^"]+" rel="stylesheet">\n', rd).group(0)
-js = ''.join(re.findall(r'  <script src="../assets/(?:site|tools).js[^>]*></script>\n', rd))
+def build(slug, P):
+  lead = P['lead']()
+  QUADS = P['quads']
+  DIAGRAM = ('        <figure class="th-quad" aria-label="%s">\n' % P['aria']
+    + ''.join('          <a class="th-q th-q%d" href="#%s"><span class="th-q-tag">%s</span><span class="th-q-name">%s</span><span class="th-q-gloss">%s</span></a>\n' % (i + 1, k, tag, t, g) for i, (k, t, tag, g) in enumerate(QUADS))
+    + '          <a class="th-q-core" href="#%s"><span>%s</span></a>\n        </figure>\n' % (P['core_id'], P['core']))
 
-extra = """
+  rd = open(repo + '/readings/index.html').read()
+  head = rd[:rd.index('  <title>')].replace('<html lang="en" class="hide-scrollbar">', '<html lang="en">')
+  head = head.replace('content="Civilisational: a reading list, and an entry into the civilisation research paradigm."',
+                      'content="%s"' % P['desc'])
+  style = rd[rd.index('  <style>'):rd.index('  </style>')]
+  fonts = re.search(r'  <link rel="preconnect" href="https://fonts.googleapis.com">.*?rel="stylesheet">\n', rd, re.S).group(0)
+  css = re.search(r'  <link href="../assets/site.css\?v=[^"]+" rel="stylesheet">\n', rd).group(0)
+  js = ''.join(re.findall(r'  <script src="../assets/(?:site|tools).js[^>]*></script>\n', rd))
+
+  extra = """
     /* the theory page: the entry's definition in the top band, then its
        terms by section, each with its own entry from the map */
     .th-lead p {
@@ -91,6 +120,10 @@ extra = """
     @keyframes th-in { from { opacity: 0; } to { opacity: 1; } }
     .th-q.is-active { background: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
     .th-q-core.is-active { --canvas-bg-core: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
+    /* (the one clicked stays chosen, in a darker shade, until the next click;
+       hovering still shows the others meanwhile) */
+    .th-q.is-locked, .th-q.is-locked:hover { background: color-mix(in srgb, var(--link-blue) 18%, var(--canvas-bg)); }
+    .th-q-core.is-locked { --canvas-bg-core: color-mix(in srgb, var(--link-blue) 18%, var(--canvas-bg)); }
     .th-lead { border-top: 1px solid color-mix(in srgb, var(--link-blue) 35%, transparent); padding-top: 32px; }
     .th-entry h3 { margin: 0 0 10px; }
     .th-entry p {
@@ -212,26 +245,26 @@ extra = """
     }
 """
 
-og = '''  <title>Theory — Civilisational Paradigm</title>
+  og = '''  <title>''' + P['tab'] + ''' — Civilisational Paradigm</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Civilisational Paradigm">
-  <meta property="og:title" content="Civilisation Theory">
-  <meta property="og:description" content="Civilisation Theory: a unification of theory applied at a civilisation-scale.">
-  <meta property="og:url" content="https://maxramsahoye.github.io/civilisationresearch.paradigm/theory/">
+  <meta property="og:title" content="''' + P['title'] + '''">
+  <meta property="og:description" content="''' + P['desc'] + '''">
+  <meta property="og:url" content="https://maxramsahoye.github.io/civilisationresearch.paradigm/''' + slug + '''/">
   <meta property="og:image" content="https://maxramsahoye.github.io/civilisationresearch.paradigm/preview.png">
   <meta name="twitter:card" content="summary_large_image">
 '''
 
-# the panel: the definition (the centre's), then the four theories in the diagram's reading order
-THEORIES = ['systems-theory', 'evolutionary-theory', 'game-theory', 'critical-theory']
-body = ['      <section class="rl-section th-theories th-panel" id="unification" aria-live="polite">\n',
-        '        <div class="th-entry is-active" id="civilisation-theory">\n          <h3><a href="#civilisation-theory">Civilisation Theory</a></h3>\n          %s\n        </div>\n' % lead]
-for k in THEORIES:
-    et, eh = entry(k)
-    body.append('        <div class="th-entry" id="%s">\n          <h3><a href="#%s">%s</a></h3>\n          %s\n        </div>\n' % (k, k, et, eh))
-body.append('      </section>\n')
+  # the panel: the definition (the centre's), then the four theories in the diagram's reading order
+  THEORIES = [q[0] for q in QUADS]
+  body = ['      <section class="rl-section th-theories th-panel" id="unification" aria-live="polite">\n',
+          '        <div class="th-entry is-active" id="%s">\n          <h3><a href="#%s">%s</a></h3>\n          %s\n        </div>\n' % (P['core_id'], P['core_id'], P['title'], lead)]
+  for k in THEORIES:
+      et, eh = entry(k)
+      body.append('        <div class="th-entry" id="%s">\n          <h3><a href="#%s">%s</a></h3>\n          %s\n        </div>\n' % (k, k, et, eh))
+  body.append('      </section>\n')
 
-page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body class="th-page">\n' + '''  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
+  page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body class="th-page">\n' + '''  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
     <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
       <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
       <path d="M10,10.5 L5,6"/>
@@ -241,7 +274,7 @@ page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body cla
   <main>
     <div class="th-top">
       <div class="rl-top-inner">
-        <h1 class="page-title"><a class="heading-link title-top" href="#">Civilisation Theory</a></h1>
+        <h1 class="page-title"><a class="heading-link title-top" href="#">''' + P['title'] + '''</a></h1>
       </div>
     </div>
 
@@ -266,28 +299,43 @@ page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body cla
 
   <a class="site-title" href="../">Civilisational<br>Paradigm</a>
   <script>
-    // the diagram chooses the entry in the panel beneath it: hovering,
-    // focusing or tapping a quadrant shows its theory
+    // the diagram chooses the entry in the panel beneath it: hovering or
+    // focusing a quadrant shows its entry; clicking (or tapping) one locks
+    // it in, darker, until the next click, and leaving the diagram returns
+    // the panel to it
     (function () {
       var panel = document.querySelector('.th-panel');
+      var fig = document.querySelector('.th-quad');
       var quads = document.querySelectorAll('.th-q, .th-q-core');
-      if (!panel || !quads.length) return;
+      if (!panel || !fig || !quads.length) return;
       panel.classList.add('js');
+      var each = function (list, f) { Array.prototype.forEach.call(list, f); };
+      var locked;
       function show(id) {
-        Array.prototype.forEach.call(panel.querySelectorAll('.th-entry'), function (e) { e.classList.toggle('is-active', e.id === id); });
-        Array.prototype.forEach.call(quads, function (q) { q.classList.toggle('is-active', q.getAttribute('href') === '#' + id); });
+        each(panel.querySelectorAll('.th-entry'), function (e) { e.classList.toggle('is-active', e.id === id); });
+        each(quads, function (q) { q.classList.toggle('is-active', q.getAttribute('href') === '#' + id); });
       }
-      Array.prototype.forEach.call(quads, function (q) {
+      function lock(id) {
+        locked = id;
+        each(quads, function (q) { q.classList.toggle('is-locked', q.getAttribute('href') === '#' + id); });
+        show(id);
+      }
+      each(quads, function (q) {
         var id = q.getAttribute('href').slice(1);
         q.addEventListener('mouseenter', function () { show(id); });
         q.addEventListener('focus', function () { show(id); });
-        q.addEventListener('click', function (e) { e.preventDefault(); show(id); });
+        q.addEventListener('click', function (e) { e.preventDefault(); lock(id); });
       });
+      fig.addEventListener('mouseleave', function () { show(locked); });
+      fig.addEventListener('focusout', function (e) { if (!fig.contains(e.relatedTarget)) show(locked); });
       // (the definition, the centre's, to begin with)
-      show('civilisation-theory');
+      lock("''' + P['core_id'] + '''");
     })();
   </script>
 ''' + js + '</body>\n</html>\n'
-import os; os.makedirs(repo + '/theory', exist_ok=True)
-open(repo + '/theory/index.html', 'w').write(page)
-print('wrote', len(page))
+  import os; os.makedirs(repo + '/' + slug, exist_ok=True)
+  open(repo + '/' + slug + '/index.html', 'w').write(page)
+  print('wrote', slug, len(page))
+
+for slug, P in PAGES.items():
+  build(slug, P)
