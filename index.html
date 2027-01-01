@@ -1915,6 +1915,13 @@
       transition: background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
+    /* in the bands, the highlight a tint of the band's own accent in its
+       colour (mint on the green band, blue on the black and white), so that
+       the band's text still reads on it */
+    :is(#overview, .in-band) {
+      --note-highlight: color-mix(in srgb, var(--inverse-link) 24%, var(--canvas-bg));
+    }
+
     .note-anchor.note-active {
       background-color: var(--note-highlight);
       box-shadow: 4px 0 0 var(--note-highlight), -4px 0 0 var(--note-highlight);
