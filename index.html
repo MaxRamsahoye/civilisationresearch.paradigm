@@ -2704,11 +2704,14 @@
     html.cover .frame-header { z-index: 40; }
 
     /* (more room between the line above the title, the title and the subtitle) */
-    html.cover .article-header .article-author { margin-bottom: 48px; }
+    html.cover .article-header .article-author { grid-row: 2; margin-bottom: 40px; }
+    html.cover .article-title { grid-row: 3; }
+    html.cover .article-subtitle { grid-row: 4; }
+    html.cover .article-header > .next-screen { grid-row: 6; }
 
     @media (max-width: 600px) {
-      html.cover .article-header .article-author { margin-bottom: 36px; }
-      html.cover .article-title { margin-bottom: 32px; }
+      html.cover .article-header .article-author { margin-bottom: 34px; }
+      html.cover .article-header .article-title { margin-bottom: 31px; }
     }
 
     html.cover .article-header {
@@ -2719,11 +2722,13 @@
       width: 100vw;
       max-width: none;
       margin-left: calc(50% - 50vw);
-      padding: 40px 48px calc(var(--strip-h) + 40px);
+      padding: 40px 48px var(--strip-h);
       display: grid;
       grid-template-columns: fit-content(1180px);
+      /* the down arrow halfway between the subtitle and the three parts;
+         twice that room above, so that the block sits near the middle */
+      grid-template-rows: minmax(24px, 2fr) auto auto auto minmax(32px, 1fr) auto minmax(32px, 1fr);
       justify-content: center;
-      align-content: center;
       justify-items: start;
       color: var(--canvas-ink);
     }
@@ -2744,7 +2749,7 @@
       font-size: min(64px, calc((100vw - 48px) / 9));
       line-height: 1;
       letter-spacing: -0.025em;
-      margin: 0 0 44px;
+      margin: 0 0 37px;
     }
 
     html.cover .article-subtitle {
@@ -2752,7 +2757,7 @@
       font-weight: 400;
       font-size: 28px;
       line-height: 1.3;
-      margin: 0 0 80px;
+      margin: 0;
     }
 
     html.cover .cover-strip {
@@ -2821,7 +2826,7 @@
 
     @media (max-width: 1180px) {
       html.cover .article-header { padding-left: 24px; padding-right: 24px; }
-      html.cover .article-subtitle { font-size: 24px; margin-bottom: 64px; }
+      html.cover .article-subtitle { font-size: 24px; margin-bottom: 0; }
       html.cover .cover-part { padding: 28px 24px 0; }
       .cover-name { font-size: 30px; }
       .cover-note { font-size: 17px; }
@@ -2830,7 +2835,7 @@
     /* on a phone the three parts are rows */
     @media (max-width: 600px) {
       html.cover .article-header { --strip-h: 228px; }
-      html.cover .article-subtitle { font-size: 19px; margin-bottom: 40px; }
+      html.cover .article-subtitle { font-size: 19px; margin-bottom: 0; }
       html.cover .cover-strip { grid-template-columns: 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); }
       html.cover .cover-part,
       html.cover .cover-part:first-child {
