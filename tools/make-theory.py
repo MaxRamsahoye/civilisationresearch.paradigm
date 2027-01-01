@@ -24,7 +24,7 @@ QUADS = [
   ('systems-theory', 'Systems Theory', 'Wholes', 'How interacting parts give rise to behaviour that none of them has alone'),
   ('evolutionary-theory', 'Evolutionary Theory', 'Change', 'How complex forms arise through variation, selection and inheritance'),
   ('game-theory', 'Game Theory', 'Strategy', 'How the outcome for each actor depends on the choices of all the others'),
-  ('critical-theory', 'Critical Theory', 'Power &amp; Critique', 'How society can be critiqued in order to change it &ndash; and free those within it'),
+  ('critical-theory', 'Critical Theory', 'Power &amp; Critique', 'How power and ideology can be subject to analysis and challenge'),
 ]
 DIAGRAM = ('        <figure class="th-quad" aria-label="Civilisation theory as the unification of systems, evolutionary, game and critical theory">\n'
   + ''.join('          <a class="th-q th-q%d" href="#%s"><span class="th-q-tag">%s</span><span class="th-q-name">%s</span><span class="th-q-gloss">%s</span></a>\n' % (i + 1, k, tag, t, g) for i, (k, t, tag, g) in enumerate(QUADS))
