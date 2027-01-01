@@ -1610,6 +1610,21 @@
       transition: opacity 0.3s ease 0.2s;
     }
 
+    /* the cover: no such effect; the Overview is always there after the
+       cover, the down arrow stays, and it simply moves down to it */
+    html.cover.design-2 #overview {
+      opacity: 1;
+      pointer-events: auto;
+      transition: none;
+    }
+
+    html.cover.design-2 .article-header .next-screen,
+    html.cover.design-2 body.overview-shown .article-header .next-screen {
+      opacity: 1;
+      pointer-events: auto;
+      transition: none;
+    }
+
     @media (max-width: 600px) {
       #overview {
         padding: 40px 0 104px;
