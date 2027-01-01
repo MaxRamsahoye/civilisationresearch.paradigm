@@ -60,6 +60,13 @@
     // title below 1024px
     '@media (max-width: 1199px) { .top-nav { gap: 22px; } }',
     '@media (max-width: 1023px) { .top-nav { display: none; } }',
+    // (a small, light dot centred in the wider gap before the Companion, as
+    // on The Metacrisis; --d is half that gap: the menu's gap plus the margin)
+    '.top-nav { --d: 32px; }',
+    '.top-nav a.top-nav-group { position: relative; margin-left: 28px; }',
+    '@media (max-width: 1199px) { .top-nav { --d: 19px; } .top-nav a.top-nav-group { margin-left: 16px; } }',
+    '.top-nav a.top-nav-group::before { content: ""; position: absolute; left: calc(var(--d) * -1); top: 50%; width: 4px; height: 4px; margin-top: -2px;',
+    '  border-radius: 50%; background: color-mix(in srgb, var(--canvas-ink, #111) 24%, transparent); transform: translate(-50%, -50%); pointer-events: none; }',
     'html .top-nav a.top-nav-ext { color: var(--muted, #8c8c8c); }',
     'html .top-nav a.top-nav-ext:hover { color: var(--canvas-ink); }',
     '@media (max-width: 1319px) { .top-nav .top-nav-ext { display: none; } }'
@@ -89,6 +96,7 @@
         a.rel = 'noopener';
         a.className = 'top-nav-ext';
       }
+      if (pg[0] === 'Companion') a.classList.add('top-nav-group');
       a.textContent = pg[0];
       // a section's subpages keep its menu entry marked
       if (url.pathname === location.pathname || (pg[1] && !external && location.pathname.indexOf(url.pathname) === 0)) a.setAttribute('aria-current', 'page');

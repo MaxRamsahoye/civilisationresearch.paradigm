@@ -56,6 +56,8 @@
         if (band !== 'black' && band !== 'white') band = 'green'; document.documentElement.classList.add('band-' + band);
         // design 2 is the default; d switches to design 1 and back
         if (localStorage.getItem('crp.design') !== '1') document.documentElement.classList.add('design-2');
+        // the first screen as a cover on the band colour: the default
+        if (localStorage.getItem('crp.cover') !== 'off') document.documentElement.classList.add('cover');
         // the Overview's shaded band is the default; h switches to dividing lines
         if (localStorage.getItem('crp.overviewStyle') === 'lines') document.documentElement.classList.add('overview-lines');
       } catch (e) {}
@@ -2632,6 +2634,149 @@
         font-size: clamp(19px, 0.485vw + 13.3px, 22px);
       }
     }
+
+    /* the cover (the default): the first screen on the band colour, from the
+       top of the window, with the site's name, menu and controls on it; the
+       title and subtitle a block centred in the window, their text left-aligned;
+       along its foot the three parts the subtitle names */
+    .cover-strip { display: none; }
+
+    html.cover :is(.site-title, .left-controls, .top-nav, .article-header) {
+      --canvas-bg: var(--inverse-bg);
+      --canvas-ink: var(--inverse-ink);
+      --canvas-accent: var(--inverse-ink);
+      --frame-ink: var(--inverse-ink);
+      --frame-accent: var(--inverse-ink);
+      --muted: color-mix(in srgb, var(--inverse-ink) 66%, var(--inverse-bg));
+      --link-blue: var(--inverse-link);
+      --link: var(--inverse-ink);
+    }
+
+    /* (the site's name above the band) */
+    html.cover .site-title { z-index: 40; }
+
+    html.cover .article-header {
+      --strip-h: 184px;
+      position: relative;
+      z-index: 0;
+      box-sizing: border-box;
+      width: 100vw;
+      max-width: none;
+      margin-left: calc(50% - 50vw);
+      padding: 40px 48px calc(var(--strip-h) + 40px);
+      display: grid;
+      grid-template-columns: fit-content(1180px);
+      justify-content: center;
+      align-content: center;
+      justify-items: start;
+      color: var(--canvas-ink);
+    }
+
+    html.cover .article-header::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: -300px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--inverse-bg);
+    }
+
+    html.cover .article-title {
+      width: auto;
+      font-size: min(80px, calc((100vw - 48px) / 9));
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin: 0 0 30px;
+    }
+
+    html.cover .article-subtitle {
+      max-width: 920px;
+      font-weight: 400;
+      font-size: 34px;
+      line-height: 1.3;
+      margin: 0 0 80px;
+    }
+
+    html.cover .cover-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--strip-h);
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
+      text-align: left;
+    }
+
+    html.cover .cover-part {
+      display: flex;
+      flex-direction: column;
+      padding: 32px 48px 0;
+      border-left: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
+    }
+
+    html.cover .cover-part:first-child {
+      border-left: 0;
+      padding-left: clamp(24px, 8.3vw, 120px);
+    }
+
+    .cover-num {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--inverse-link);
+    }
+
+    .cover-name {
+      margin-top: 12px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 38px;
+      line-height: 1.1;
+    }
+
+    .cover-note {
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.35;
+      color: color-mix(in srgb, var(--inverse-ink) 82%, var(--inverse-bg));
+    }
+
+    @media (max-width: 1180px) {
+      html.cover .article-header { padding-left: 24px; padding-right: 24px; }
+      html.cover .article-subtitle { font-size: 28px; margin-bottom: 64px; }
+      html.cover .cover-part { padding: 28px 24px 0; }
+      .cover-name { font-size: 30px; }
+      .cover-note { font-size: 17px; }
+    }
+
+    /* on a phone the three parts are rows */
+    @media (max-width: 600px) {
+      html.cover .article-header { --strip-h: 228px; }
+      html.cover .article-subtitle { font-size: 21px; margin-bottom: 40px; }
+      html.cover .cover-strip { grid-template-columns: 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+      html.cover .cover-part,
+      html.cover .cover-part:first-child {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 16px;
+        align-items: baseline;
+        align-content: center;
+        padding: 0 24px;
+        border-left: 0;
+        border-top: 1px solid color-mix(in srgb, var(--inverse-ink) 24%, transparent);
+      }
+      html.cover .cover-part:first-child { border-top: 0; }
+      .cover-num { font-size: 12px; }
+      .cover-name { margin: 0; font-size: 26px; }
+      .cover-note { grid-column: 2; margin: 0; font-size: 16px; }
+    }
   </style>
   <style>
     /* the white band (b): the light band, in white */
@@ -2961,13 +3106,19 @@
         <article>
           <div class="article-header">
             <p class="article-author">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a><span class="hover-note" tabindex="0" role="note" aria-label="Note: Max and this site are not affiliated with CRI in any capacity"><span class="hover-note-mark" aria-hidden="true">*</span><span class="hover-note-text" aria-hidden="true">Max and this site are not affiliated with CRI in any capacity</span></span><span class="article-status"><span class="status-icon" tabindex="0" role="img" aria-label="Work-in-Progress"><span class="status-tag" aria-hidden="true">WIP</span><span class="hover-note-text" aria-hidden="true">Work-in-Progress</span></span><a class="status-icon" href="https://maxramsahoye.github.io/civilisational.papers/ai-use/" target="_blank" rel="noopener" aria-label="Currently AI-assisted: see the notes on AI use"><span class="status-tag" aria-hidden="true">AI-assisted</span><span class="hover-note-text" aria-hidden="true">Currently AI-assisted &ndash; see notes on AI use</span></a></span></p>
-            <h1 class="article-title"><a class="heading-link title-top" href="#"><span class="title-line">The Civilisation Research Paradigm</span></a></h1>
+            <h1 class="article-title"><a class="heading-link title-top" href="#"><span class="title-line">The Civilisation</span> <span class="title-line">Research Paradigm</span></a></h1>
             <p class="article-subtitle">Across civilisational <em>mechanics</em> &ndash; functioning at the macro-scale &ndash; <em>design</em> &ndash; ideal high-level principles &ndash; and <em>transition</em> &ndash; theory of world-systems change.</p>
             <button class="next-screen" type="button" data-target="overview" aria-label="Continue to the overview">
               <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
                 <polygon points="14,19.469 21.031,8.531 14,11.813 6.969,8.531"/>
               </svg>
             </button>
+            <!-- (the cover only: the three parts the subtitle names) -->
+            <div class="cover-strip" aria-hidden="true">
+              <div class="cover-part"><span class="cover-num">01</span><span class="cover-name">Mechanics</span><span class="cover-note">functioning at the macro-scale</span></div>
+              <div class="cover-part"><span class="cover-num">02</span><span class="cover-name">Design</span><span class="cover-note">ideal high-level principles</span></div>
+              <div class="cover-part"><span class="cover-num">03</span><span class="cover-name">Transition</span><span class="cover-note">theory of world-systems change</span></div>
+            </div>
           </div>
 
           <div class="article-body">
@@ -4030,7 +4181,8 @@
       var overviewEl = document.getElementById('overview');
       function placeOverview() {
         overviewEl.style.marginTop = '';
-        if (!isDesign2()) return;
+        // (the cover keeps the whole first screen)
+        if (!isDesign2() || document.documentElement.classList.contains('cover')) return;
         // the Overview band starts 750px down the page (never higher than
         // where the down arrow sits, nor lower than the foot of the first screen)
         var headerBottom = firstHeader.getBoundingClientRect().bottom + window.scrollY;
@@ -4460,6 +4612,6 @@
       });
     })();
   </script>
-  <script src="assets/tools.js?v=68f2eef9" data-search-scope=".article-body, .endnotes" data-search-exclude="#overview" data-hide-until="#overview"></script>
+  <script src="assets/tools.js?v=6ebe4519" data-search-scope=".article-body, .endnotes" data-search-exclude="#overview" data-hide-until="#overview"></script>
 </body>
 </html>
