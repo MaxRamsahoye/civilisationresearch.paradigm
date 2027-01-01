@@ -258,7 +258,19 @@
       line-height: 1.4;
     }
     .th-lead a, .th-entry a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-    .th-lead { margin: 0 0 40px; }
+    /* no band at the top here: the corner controls and the top menu keep
+       the page's own colours, not the band's */
+    html[class] body.th-page :is(.back-arrow, .theme-toggle, .top-nav) {
+      --canvas-ink: inherit;
+      --muted: inherit;
+      --link-blue: inherit;
+      --track-tint: inherit;
+      --selection-bg: inherit;
+    }
+    .th-top { padding: 168px 24px 0; }
+    .th-top .page-title { margin: 0; }
+    .th-lead { margin: 40px 0 8px; }
+    .th-lead p { color: var(--canvas-ink); }
     .th-entry { margin: 36px 0 0; }
     .th-entry h3 { margin: 0 0 10px; }
     .th-entry p {
@@ -284,7 +296,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1px;
-      margin: 36px 0 16px;
+      margin: 40px 0 16px;
       background: color-mix(in srgb, var(--link-blue) 55%, transparent);
       border: 1px solid color-mix(in srgb, var(--link-blue) 55%, transparent);
     }
@@ -355,11 +367,12 @@
 
     @media (max-width: 600px) {
       .th-lead p { font-size: 20px; }
+      .th-top { padding-top: 120px; }
       .th-entry p { font-size: 18px; }
     }
   </style>
 </head>
-<body>
+<body class="th-page">
   <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
     <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
       <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
@@ -368,32 +381,24 @@
   </a>
 
   <main>
-    <div class="rl-top on-band">
+    <div class="th-top">
       <div class="rl-top-inner">
         <h1 class="page-title"><a class="heading-link title-top" href="#">Civilisation Theory</a></h1>
-        <p class="page-intro">From <a href="https://maxramsahoye.github.io/civilisationtheory.map/#civilisation-theory" target="_blank" rel="noopener"><em>The Civilisational Map</em></a></p>
-        <div class="th-lead">
-          <p><em>Civilisation Theory</em> is a unification of all forms of theory – primarily, systems theory, evolutionary theory, critical theory and game theory – applied at a civilisation-scale. The thesis of civilisation theory is that the generative dynamics of existential risk(s) emerge from the initial conditions, developmental process and dominant paradigm of civilisation itself.</p><p>From this macrohistorical frame of reference, the only sufficient solution is civilisation design and transition: to realise a new form of political economy (structure) and cultural psychology (superstructure), compatible with 21st century technology (infrastructure).</p>
-        </div>
-        <ul class="rl-contents th-contents" aria-label="Sections">
-          <li><a href="#unification">A Unification of Theory</a></li>
-          <li><a href="#thesis">The Thesis</a></li>
-          <li><a href="#solution">The Solution</a></li>
-        </ul>
       </div>
     </div>
 
     <div class="rl-main">
-      <section class="rl-section" id="unification">
-        <h2><a class="heading-link" href="#unification">A Unification of Theory</a></h2>
-        <p class="rl-note">The four bodies of theory that civilisation theory unifies, each applied at a civilisation-scale.</p>
         <figure class="th-quad" aria-label="Civilisation theory as the unification of systems, evolutionary, game and critical theory">
           <a class="th-q th-q1" href="#systems-theory"><span class="th-q-tag">Wholes</span><span class="th-q-name">Systems Theory</span><span class="th-q-gloss">How interacting parts give rise to behaviour that none of them has alone</span></a>
           <a class="th-q th-q2" href="#evolutionary-theory"><span class="th-q-tag">Change</span><span class="th-q-name">Evolutionary Theory</span><span class="th-q-gloss">How complex forms arise through variation, selection and inheritance</span></a>
           <a class="th-q th-q3" href="#game-theory"><span class="th-q-tag">Strategy</span><span class="th-q-name">Game Theory</span><span class="th-q-gloss">How the outcome for each actor depends on the choices of all the others</span></a>
-          <a class="th-q th-q4" href="#critical-theory"><span class="th-q-tag">Power</span><span class="th-q-name">Critical Theory</span><span class="th-q-gloss">How society can be critiqued in order to change it &ndash; and free those within it</span></a>
+          <a class="th-q th-q4" href="#critical-theory"><span class="th-q-tag">Power &amp; Critique</span><span class="th-q-name">Critical Theory</span><span class="th-q-gloss">How society can be critiqued in order to change it &ndash; and free those within it</span></a>
           <a class="th-q-core title-top" href="#"><span>Civilisation<br>Theory</span></a>
         </figure>
+        <div class="th-lead">
+          <p><em>Civilisation Theory</em> is a unification of all forms of theory – primarily, systems theory, evolutionary theory, critical theory and game theory – applied at a civilisation-scale. The thesis of civilisation theory is that the generative dynamics of existential risk(s) emerge from the initial conditions, developmental process and dominant paradigm of civilisation itself.</p><p>From this macrohistorical frame of reference, the only sufficient solution is civilisation design and transition: to realise a new form of political economy (structure) and cultural psychology (superstructure), compatible with 21st century technology (infrastructure).</p>
+        </div>
+      <section class="rl-section th-theories" id="unification">
         <div class="th-entry" id="systems-theory">
           <h3><a href="#systems-theory">Systems Theory</a></h3>
           <p><em>Systems theory</em> is the study of wholes – how interacting parts give rise to behaviour that none of them has alone. Developed through Ludwig von Bertalanffy’s general system theory, Norbert Wiener’s cybernetics (1948) and later work such as <a href="https://maxramsahoye.github.io/civilisationtheory.map/#donella-meadows" target="_blank" rel="noopener">Donella Meadows</a>’s <em>Thinking in Systems</em> (2008), it is concerned with feedback loops, stocks and flows, emergence, self-organisation and resilience. Its founding move, in Ludwig von Bertalanffy’s general systems theory of the 1940s and 1950s, was to look for principles – feedback, hierarchy, equifinality – that hold across physics, biology and society alike.</p>
@@ -411,43 +416,6 @@
           <p><em>Critical theory</em> is the tradition of social theory that examines society in order to change it, exposing the forms of power and ideology that present particular arrangements as natural or inevitable. It originated with the Frankfurt School – <a href="https://maxramsahoye.github.io/civilisationtheory.map/#max-horkheimer" target="_blank" rel="noopener">Max Horkheimer</a>’s essay “Traditional and Critical Theory” (1937), <a href="https://maxramsahoye.github.io/civilisationtheory.map/#theodor-adorno" target="_blank" rel="noopener">Theodor Adorno</a>, <a href="https://maxramsahoye.github.io/civilisationtheory.map/#herbert-marcuse" target="_blank" rel="noopener">Herbert Marcuse</a> and later <a href="https://maxramsahoye.github.io/civilisationtheory.map/#jurgen-habermas" target="_blank" rel="noopener">Jürgen Habermas</a>. Its central claim is that social arrangements presented as natural or inevitable are historical, and so can be changed – and that criticism worth the name aims at freeing people, not only at describing them.</p><p>In its wider sense, as <em>critical social theory</em>, it seeks not only to describe how a social order works but to diagnose what is wrong with it – the forms of domination, exploitation and suffering it produces and conceals – and to identify the possibilities for emancipation within it. Its core is the critical theory of <a href="https://maxramsahoye.github.io/civilisationtheory.map/#the-frankfurt-school" target="_blank" rel="noopener">the Frankfurt School</a>, from Horkheimer, Adorno, Marcuse and Benjamin to Habermas and <a href="https://maxramsahoye.github.io/civilisationtheory.map/#axel-honneth" target="_blank" rel="noopener">Honneth</a>, which joined Marx’s critique of political economy with philosophy, psychoanalysis and cultural analysis; around it are other traditions that share its aim – institutional critiques of business and the state, <a href="https://maxramsahoye.github.io/civilisationtheory.map/#michel-foucault" target="_blank" rel="noopener">Foucault</a>’s analyses of power, and postcolonial accounts of global inequality.</p>
         </div>
       </section>
-      <section class="rl-section" id="thesis">
-        <h2><a class="heading-link" href="#thesis">The Thesis</a></h2>
-        <p class="rl-note">Where the generative dynamics of existential risk come from: civilisation&rsquo;s initial conditions, developmental process and dominant paradigm.</p>
-        <div class="th-entry" id="existential-risk">
-          <h3><a href="#existential-risk">Existential Risk</a></h3>
-          <p>An <em>existential risk</em> is a risk that threatens the extinction of humanity, or the permanent and drastic curtailment of its potential. Formalised by Nick Bostrom (2002) and developed within existential risk studies, the concept is usually applied to discrete hazards such as advanced AI, engineered pandemics, nuclear war and severe climate change.</p><p>Seen through the <a href="https://maxramsahoye.github.io/civilisationtheory.map/#metacrisis" target="_blank" rel="noopener">metacrisis</a>, these hazards appear instead as emergent outcomes of shared underlying dynamics, and any response must avoid two failure modes at once: destruction, when powerful technology remains in the hands of uncoordinated, competing actors; and dystopia, when that risk is controlled through concentrated, unaccountable power.</p>
-        </div>
-        <div class="th-entry" id="initial-conditions">
-          <h3><a href="#initial-conditions">Initial Conditions</a></h3>
-          <p>The <em>initial conditions</em> of civilisation are the circumstances in which it first arose: settled agriculture, surplus, rising population density and the competition between groups that these made possible. Like the initial conditions of a dynamical system, they do not fix every later state, but they constrain the paths open to it – and some of the tendencies set in motion at the start have never been reversed.</p><p>The question is old – Rousseau located the origin of inequality in the first enclosure of land – and it has been taken up in archaeology and anthropology, from Robert Carneiro’s account of how states arose under environmental circumscription to James C. Scott’s <em>Against the Grain</em> (2017) on the early agrarian states.</p>
-        </div>
-        <div class="th-entry" id="developmental-process">
-          <h3><a href="#developmental-process">Developmental Process</a></h3>
-          <p>The <em>developmental process</em> of civilisation is the way it has unfolded from its initial conditions: the long sequence of selection, accumulation and technological change by which some social forms spread and others disappeared. It is less a plan than a path, shaped at each step by what was already in place and by what out-competed what.</p><p>Accounts of it range from the stage theories of the nineteenth century to evolutionary and world-systems approaches, and differ above all on whether the process has a direction – progress, complexity, acceleration – or only a history.</p>
-        </div>
-        <div class="th-entry" id="dominant-paradigm">
-          <h3><a href="#dominant-paradigm">Dominant Civilisational Paradigm</a></h3>
-          <p>The <em>dominant paradigm</em> is the set of shared assumptions – about value, progress, nature, the self and the good life – out of which a civilisation’s institutions arise, and which usually goes unexamined because it is taken as reality itself. The term draws on <a href="https://maxramsahoye.github.io/civilisationtheory.map/#thomas-kuhn" target="_blank" rel="noopener">Thomas Kuhn</a>’s account of paradigms in <em>The Structure of Scientific Revolutions</em> (1962), while <a href="https://maxramsahoye.github.io/civilisationtheory.map/#donella-meadows" target="_blank" rel="noopener">Donella Meadows</a> (1999) identified the paradigm as one of the highest leverage points for changing any system. The present paradigm of growth, competition and extraction can be read as one of the origins of the <a href="https://maxramsahoye.github.io/civilisationtheory.map/#metacrisis" target="_blank" rel="noopener">metacrisis</a>, alongside civilisation’s developmental process and initial conditions.</p>
-        </div>
-      </section>
-      <section class="rl-section" id="solution">
-        <h2><a class="heading-link" href="#solution">The Solution</a></h2>
-        <p class="rl-note">The only sufficient response, from this macrohistorical frame: civilisation design and transition.</p>
-        <div class="th-entry" id="civilisation-design">
-          <h3><a href="#civilisation-design">Civilisation Design</a></h3>
-          <p><em>Civilisation design</em> is the deliberate design of the basic structures of civilisation – its political economy (structure), cultural psychology (superstructure) and technology (infrastructure) – as one integrated system, rather than reform within the existing one. Because a change to one layer tends to be reabsorbed by the others, the three must be designed to be compatible, and the design must include a viable path of transition that avoids both destruction and dystopia along the way.</p><p>Drawing on a cybernetic lineage that runs through Buckminster Fuller, Stafford Beer and Jacque Fresco, civilisation design responds to the <a href="https://maxramsahoye.github.io/civilisationtheory.map/#metacrisis" target="_blank" rel="noopener">metacrisis</a> at the level of its causes, and aims at a <a href="https://maxramsahoye.github.io/civilisationtheory.map/#viable-life-world-system" target="_blank" rel="noopener">viable life-world-system</a>.</p>
-        </div>
-        <div class="th-entry" id="civilisation-transition">
-          <h3><a href="#civilisation-transition">Civilisational Transition</a></h3>
-          <p><em>Civilisation transition</em> is the process of moving from the present civilisation to a designed one: the path, rather than the destination, of <a href="https://maxramsahoye.github.io/civilisationtheory.map/#civilisation-design" target="_blank" rel="noopener">civilisation design</a>. A viable transition must remain functional at every stage, keeping people fed, housed and governed while the underlying structures change, and must avoid both failure modes of <a href="https://maxramsahoye.github.io/civilisationtheory.map/#existential-risk" target="_blank" rel="noopener">existential risk</a> along the way – collapse into destruction, or capture by concentrated power. Transition is therefore a design problem in its own right, rather than something that follows automatically from a good blueprint.</p>
-        </div>
-        <div class="th-entry" id="cultural-psychology">
-          <h3><a href="#cultural-psychology">Cultural Psychology</a></h3>
-          <p><em>Cultural psychology</em> is the study of how culture and mind make each other up: how the meanings, practices and institutions of a culture shape the psyches of those within it, and how those psyches in turn reproduce and change the culture. Against the assumption of a universal mind on which culture is merely a surface layer, it holds, in Richard Shweder’s phrase, that culture and psyche are mutually constituted. For a metatheory of civilisation it names the dimensions along which a civilisation forms the people who live in it: what shows up for them in experience (<a href="https://maxramsahoye.github.io/civilisationtheory.map/#phenomenology" target="_blank" rel="noopener">phenomenology</a>), what they value (<a href="https://maxramsahoye.github.io/civilisationtheory.map/#axiology" target="_blank" rel="noopener">axiology</a>), what they take to be real (<a href="https://maxramsahoye.github.io/civilisationtheory.map/#ontology" target="_blank" rel="noopener">ontology</a>) and how they come to know it (<a href="https://maxramsahoye.github.io/civilisationtheory.map/#epistemology" target="_blank" rel="noopener">epistemology</a>). Together these make up a civilisation’s <a href="https://maxramsahoye.github.io/civilisationtheory.map/#super-structure" target="_blank" rel="noopener">superstructure</a>, and any transition to a new civilisation must change them as well.</p>
-        </div>
-      </section>
-      <p class="th-source">Entries from <a href="https://maxramsahoye.github.io/civilisationtheory.map/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a>, the supplementary wiki.</p>
     </div>
   </main>
 

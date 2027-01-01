@@ -1,5 +1,6 @@
-# Builds theory/index.html from the Civilisation Theory entry of civilisationtheory.map
-# (and the entries its definition names). Usage, from the repository:
+# Builds theory/index.html from civilisationtheory.map: the Civilisation Theory
+# entry's definition beneath a quadrant diagram of the four theories it unifies,
+# then their entries. Usage, from the repository:
 #   python3 tools/make-theory.py <path to civilisationtheory.map/index.html> .
 import re, sys, html as H
 mp, repo = sys.argv[1], sys.argv[2]
@@ -17,22 +18,13 @@ def entry(k):
     return t, h
 
 _, lead = entry('civilisation-theory')
-SECTIONS = [
-  ('unification', 'A Unification of Theory', 'The four bodies of theory that civilisation theory unifies, each applied at a civilisation-scale.',
-   ['systems-theory', 'evolutionary-theory', 'game-theory', 'critical-theory']),
-  ('thesis', 'The Thesis', 'Where the generative dynamics of existential risk come from: civilisation&rsquo;s initial conditions, developmental process and dominant paradigm.',
-   ['existential-risk', 'initial-conditions', 'developmental-process', 'dominant-paradigm']),
-  ('solution', 'The Solution', 'The only sufficient response, from this macrohistorical frame: civilisation design and transition.',
-   ['civilisation-design', 'civilisation-transition', 'cultural-psychology']),
-]
-
 # the quadrant diagram: the four theories around civilisation theory at the
 # centre, each quadrant linking to its entry below
 QUADS = [
   ('systems-theory', 'Systems Theory', 'Wholes', 'How interacting parts give rise to behaviour that none of them has alone'),
   ('evolutionary-theory', 'Evolutionary Theory', 'Change', 'How complex forms arise through variation, selection and inheritance'),
   ('game-theory', 'Game Theory', 'Strategy', 'How the outcome for each actor depends on the choices of all the others'),
-  ('critical-theory', 'Critical Theory', 'Power', 'How society can be critiqued in order to change it &ndash; and free those within it'),
+  ('critical-theory', 'Critical Theory', 'Power &amp; Critique', 'How society can be critiqued in order to change it &ndash; and free those within it'),
 ]
 DIAGRAM = ('        <figure class="th-quad" aria-label="Civilisation theory as the unification of systems, evolutionary, game and critical theory">\n'
   + ''.join('          <a class="th-q th-q%d" href="#%s"><span class="th-q-tag">%s</span><span class="th-q-name">%s</span><span class="th-q-gloss">%s</span></a>\n' % (i + 1, k, tag, t, g) for i, (k, t, tag, g) in enumerate(QUADS))
@@ -57,7 +49,19 @@ extra = """
       line-height: 1.4;
     }
     .th-lead a, .th-entry a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-    .th-lead { margin: 0 0 40px; }
+    /* no band at the top here: the corner controls and the top menu keep
+       the page's own colours, not the band's */
+    html[class] body.th-page :is(.back-arrow, .theme-toggle, .top-nav) {
+      --canvas-ink: inherit;
+      --muted: inherit;
+      --link-blue: inherit;
+      --track-tint: inherit;
+      --selection-bg: inherit;
+    }
+    .th-top { padding: 168px 24px 0; }
+    .th-top .page-title { margin: 0; }
+    .th-lead { margin: 40px 0 8px; }
+    .th-lead p { color: var(--canvas-ink); }
     .th-entry { margin: 36px 0 0; }
     .th-entry h3 { margin: 0 0 10px; }
     .th-entry p {
@@ -83,7 +87,7 @@ extra = """
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1px;
-      margin: 36px 0 16px;
+      margin: 40px 0 16px;
       background: color-mix(in srgb, var(--link-blue) 55%, transparent);
       border: 1px solid color-mix(in srgb, var(--link-blue) 55%, transparent);
     }
@@ -154,6 +158,7 @@ extra = """
 
     @media (max-width: 600px) {
       .th-lead p { font-size: 20px; }
+      .th-top { padding-top: 120px; }
       .th-entry p { font-size: 18px; }
     }
 """
@@ -168,17 +173,15 @@ og = '''  <title>Theory — Civilisational Paradigm</title>
   <meta name="twitter:card" content="summary_large_image">
 '''
 
-contents = ''.join('          <li><a href="#%s">%s</a></li>\n' % (sid, t) for sid, t, _, _ in SECTIONS)
-body = []
-for sid, t, note, keys in SECTIONS:
-    body.append('      <section class="rl-section" id="%s">\n        <h2><a class="heading-link" href="#%s">%s</a></h2>\n        <p class="rl-note">%s</p>\n' % (sid, sid, t, note))
-    if sid == 'unification': body.append(DIAGRAM)
-    for k in keys:
-        et, eh = entry(k)
-        body.append('        <div class="th-entry" id="%s">\n          <h3><a href="#%s">%s</a></h3>\n          %s\n        </div>\n' % (k, k, et, eh))
-    body.append('      </section>\n')
+# the four theories, in the diagram's reading order, beneath it and the definition
+THEORIES = ['systems-theory', 'evolutionary-theory', 'game-theory', 'critical-theory']
+body = ['      <section class="rl-section th-theories" id="unification">\n']
+for k in THEORIES:
+    et, eh = entry(k)
+    body.append('        <div class="th-entry" id="%s">\n          <h3><a href="#%s">%s</a></h3>\n          %s\n        </div>\n' % (k, k, et, eh))
+body.append('      </section>\n')
 
-page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body>\n' + '''  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
+page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body class="th-page">\n' + '''  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
     <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
       <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
       <path d="M10,10.5 L5,6"/>
@@ -186,21 +189,17 @@ page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body>\n'
   </a>
 
   <main>
-    <div class="rl-top on-band">
+    <div class="th-top">
       <div class="rl-top-inner">
         <h1 class="page-title"><a class="heading-link title-top" href="#">Civilisation Theory</a></h1>
-        <p class="page-intro">From <a href="''' + MAP + '''#civilisation-theory" target="_blank" rel="noopener"><em>The Civilisational Map</em></a></p>
-        <div class="th-lead">
-          ''' + lead + '''
-        </div>
-        <ul class="rl-contents th-contents" aria-label="Sections">
-''' + contents + '''        </ul>
       </div>
     </div>
 
     <div class="rl-main">
-''' + ''.join(body) + '''      <p class="th-source">Entries from <a href="''' + MAP + '''" target="_blank" rel="noopener"><em>The Civilisational Map</em></a>, the supplementary wiki.</p>
-    </div>
+''' + DIAGRAM + '''        <div class="th-lead">
+          ''' + lead + '''
+        </div>
+''' + ''.join(body) + '''    </div>
   </main>
 
   <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
