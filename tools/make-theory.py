@@ -28,7 +28,7 @@ QUADS = [
 ]
 DIAGRAM = ('        <figure class="th-quad" aria-label="Civilisation theory as the unification of systems, evolutionary, game and critical theory">\n'
   + ''.join('          <a class="th-q th-q%d" href="#%s"><span class="th-q-tag">%s</span><span class="th-q-name">%s</span><span class="th-q-gloss">%s</span></a>\n' % (i + 1, k, tag, t, g) for i, (k, t, tag, g) in enumerate(QUADS))
-  + '          <a class="th-q-core title-top" href="#"><span>Civilisation<br>Theory</span></a>\n        </figure>\n')
+  + '          <a class="th-q-core" href="#civilisation-theory"><span>Civilisation<br>Theory</span></a>\n        </figure>\n')
 
 rd = open(repo + '/readings/index.html').read()
 head = rd[:rd.index('  <title>')].replace('<html lang="en" class="hide-scrollbar">', '<html lang="en">')
@@ -60,6 +60,8 @@ extra = """
     }
     .th-top { padding: 168px 24px 0; }
     .th-top .page-title { margin: 0; }
+    /* (the title's left edge on the diagram's) */
+    .th-top .rl-top-inner { max-width: min(1000px, 100vw - 48px); }
     .th-lead { margin: 40px 0 8px; }
     .th-lead p { color: var(--canvas-ink); }
     .th-entry { margin: 36px 0 0; }
@@ -83,6 +85,7 @@ extra = """
       transition: opacity 0.25s ease;
     }
     .th-q.is-active { background: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
+    .th-q-core.is-active { --canvas-bg-core: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
     .th-lead { border-top: 1px solid color-mix(in srgb, var(--link-blue) 35%, transparent); padding-top: 32px; }
     .th-entry h3 { margin: 0 0 10px; }
     .th-entry p {
@@ -174,7 +177,7 @@ extra = """
         linear-gradient(var(--cross), var(--cross)) right center / var(--ring-in) 1px no-repeat,
         linear-gradient(var(--cross), var(--cross)) center top / 1px var(--ring-in) no-repeat,
         linear-gradient(var(--cross), var(--cross)) center bottom / 1px var(--ring-in) no-repeat,
-        var(--canvas-bg);
+        var(--canvas-bg-core, var(--canvas-bg));
       color: var(--canvas-ink);
       font-family: 'IBM Plex Sans', sans-serif;
       font-size: 18px;
@@ -214,12 +217,13 @@ og = '''  <title>Theory — Civilisational Paradigm</title>
   <meta name="twitter:card" content="summary_large_image">
 '''
 
-# the four theories, in the diagram's reading order, beneath it and the definition
+# the panel: the definition (the centre's), then the four theories in the diagram's reading order
 THEORIES = ['systems-theory', 'evolutionary-theory', 'game-theory', 'critical-theory']
-body = ['      <section class="rl-section th-theories th-panel" id="unification" aria-live="polite">\n']
+body = ['      <section class="rl-section th-theories th-panel" id="unification" aria-live="polite">\n',
+        '        <div class="th-entry is-active" id="civilisation-theory">\n          <h3><a href="#civilisation-theory">Civilisation Theory</a></h3>\n          %s\n        </div>\n' % lead]
 for k in THEORIES:
     et, eh = entry(k)
-    body.append('        <div class="th-entry%s" id="%s">\n          <h3><a href="#%s">%s</a></h3>\n          %s\n        </div>\n' % (' is-active' if k == THEORIES[0] else '', k, k, et, eh))
+    body.append('        <div class="th-entry" id="%s">\n          <h3><a href="#%s">%s</a></h3>\n          %s\n        </div>\n' % (k, k, et, eh))
 body.append('      </section>\n')
 
 page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body class="th-page">\n' + '''  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
@@ -237,10 +241,7 @@ page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body cla
     </div>
 
     <div class="rl-main">
-''' + DIAGRAM + ''.join(body) + '''        <div class="th-lead">
-          ''' + lead + '''
-        </div>
-    </div>
+''' + DIAGRAM + ''.join(body) + '''    </div>
   </main>
 
   <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
@@ -264,7 +265,7 @@ page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body cla
     // focusing or tapping a quadrant shows its theory
     (function () {
       var panel = document.querySelector('.th-panel');
-      var quads = document.querySelectorAll('.th-q');
+      var quads = document.querySelectorAll('.th-q, .th-q-core');
       if (!panel || !quads.length) return;
       panel.classList.add('js');
       function show(id) {
@@ -277,7 +278,8 @@ page = head + og + fonts + css + style + extra + '  </style>\n</head>\n<body cla
         q.addEventListener('focus', function () { show(id); });
         q.addEventListener('click', function (e) { e.preventDefault(); show(id); });
       });
-      show(quads[0].getAttribute('href').slice(1));
+      // (the definition, the centre's, to begin with)
+      show('civilisation-theory');
     })();
   </script>
 ''' + js + '</body>\n</html>\n'
