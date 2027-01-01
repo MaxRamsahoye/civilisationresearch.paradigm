@@ -23,9 +23,37 @@ def entry(k):
     h = re.sub(r'href="#([^"]+)"', lambda m: 'href="%s#%s" target="_blank" rel="noopener"' % (MAP, m.group(1)), h)
     return t, h
 
+# the article's own prose for a section: its paragraphs (not its see-also
+# lines) from the heading with this id to the next heading, without the
+# sidenotes, its links within the article going back to the article
+ART = open(repo + '/index.html').read()
+def art(hid, nth=None):
+    i = ART.index('id="%s"' % hid)
+    i = ART.index('\n', i)
+    # (a section's prose starts after its own heading)
+    if ART[:i].rstrip().endswith('>') and re.match(r'\s*(<button.*?</button>\s*)?<h2', ART[i:], re.S):
+        i = ART.index('</h2>', i) + 5
+    j = re.search(r'<h[1-6][ >]|</section>', ART[i:]).start() + i
+    ps = re.findall(r'<p>.*?</p>', ART[i:j], re.S)
+    if nth is not None: ps = [ps[nth]]
+    out = []
+    for q in ps:
+        q = re.sub(r'<a class="sidenote-ref"[^>]*></a>', '', q)
+        while '<span class="sidenote"' in q:
+            a = q.index('<span class="sidenote"'); k = a; depth = 0
+            while True:
+                o = q.find('<span', k + 1); c = q.find('</span>', k + 1)
+                if o != -1 and o < c: depth += 1; k = o
+                else:
+                    if depth == 0: q = q[:a] + q[c + 7:]; break
+                    depth -= 1; k = c
+        q = re.sub(r'href="#([^"]+)"', r'href="../#\1"', q)
+        out.append(q)
+    return ''.join(out)
+
 PAGES = {
   'theory': dict(
-    title='Civilisation Theory', tab='Theory', core='Civilisation<br>Theory', core_id='civilisation-theory',
+    title='Civilisation Theory', h1='Unified Civilisation Theory', tab='Theory', core='Civilisation<br>Theory', core_id='civilisation-theory',
     desc='Civilisation Theory: a unification of theory applied at a civilisation-scale.',
     aria='Civilisation theory as the unification of systems, evolutionary, game and critical theory',
     lead=lambda: entry('civilisation-theory')[1],
@@ -39,16 +67,21 @@ PAGES = {
     title='Civilisation Research Paradigm', tab='Paradigm', core='Civilisation<br>Research<br>Paradigm', core_id='civilisation-research-paradigm',
     desc='The Civilisation Research Paradigm: civilisational mechanics, design, transition and alignment.',
     aria='The civilisation research paradigm as civilisational mechanics, design, transition and alignment',
-    lead=lambda: ('<p>The <em>civilisation research paradigm</em> studies civilisation as a whole, through four frames: '
-      '<em>civilisational mechanics</em> &ndash; how civilisation actually works, and how those mechanics generate crisis and risk; '
-      '<em>civilisation design</em> &ndash; what could be built in its place; '
-      '<em>civilisational transition</em> &ndash; the path from the one to the other; '
-      'and <em>civilisation alignment</em> &ndash; aligning civilisation as a whole with the wellbeing of the people and the living world it depends on.</p>'),
+    # (all from the article: the overview's account of civilisation
+    # research at the centre; each frame's own section; for alignment, the
+    # third attractor's, autopoietic alignment)
+    lead=lambda: art('overview', 1),
+    entries=lambda: {
+      'civilisational-mechanics': ('Civilisational Mechanics', art('civilisational-mechanics')),
+      'civilisation-design': ('Civilisation Design', art('civilisation-design')),
+      'civilisational-transition': ('Civilisational Transition', art('civilisational-transition')),
+      'autopoietic-alignment': ('Civilisation Alignment', art('autopoietic-alignment')),
+    },
     quads=[
-      ('civilisational-mechanics', 'Civilisational Mechanics', 'Dynamics', 'How civilisation actually works &ndash; and how it generates crisis and risk'),
-      ('civilisation-design', 'Civilisation Design', 'Structures', 'How the basic structures of civilisation can be designed as one system'),
-      ('civilisation-transition', 'Civilisational Transition', 'Path', 'How to move from the present civilisation to a designed one'),
-      ('civilisation-alignment', 'Civilisation Alignment', 'Values', 'How civilisation can be aligned with the wellbeing of people and planet'),
+      ('civilisational-mechanics', 'Civilisational Mechanics', 'Dynamics', 'How civilisation works &ndash; how it is constructed, changes and collapses'),
+      ('civilisation-design', 'Civilisation Design', 'Structures', 'The criteria and constraints of a viable world-system'),
+      ('civilisational-transition', 'Civilisational Transition', 'Path', 'Getting from here to there &ndash; the critical path'),
+      ('autopoietic-alignment', 'Civilisation Alignment', 'Values', 'A civilisation that continually produces aligned agents'),
     ]),
 }
 
@@ -260,7 +293,7 @@ def build(slug, P):
   body = ['      <section class="rl-section th-theories th-panel" id="unification" aria-live="polite">\n',
           '        <div class="th-entry is-active" id="%s">\n          <h3><a href="#%s">%s</a></h3>\n          %s\n        </div>\n' % (P['core_id'], P['core_id'], P['title'], lead)]
   for k in THEORIES:
-      et, eh = entry(k)
+      et, eh = P['entries']()[k] if 'entries' in P else entry(k)
       body.append('        <div class="th-entry" id="%s">\n          <h3><a href="#%s">%s</a></h3>\n          %s\n        </div>\n' % (k, k, et, eh))
   body.append('      </section>\n')
 
@@ -274,7 +307,7 @@ def build(slug, P):
   <main>
     <div class="th-top">
       <div class="rl-top-inner">
-        <h1 class="page-title"><a class="heading-link title-top" href="#">''' + P['title'] + '''</a></h1>
+        <h1 class="page-title"><a class="heading-link title-top" href="#">''' + P.get('h1', P['title']) + '''</a></h1>
       </div>
     </div>
 
