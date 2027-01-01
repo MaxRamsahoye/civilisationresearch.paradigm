@@ -51,11 +51,8 @@ const CSS = `
   .cover-block { width: fit-content; max-width: 150mm; margin: 0 auto; }
   .author { margin: 0 0 26pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; color: #b7bdae; }
   .author a { color: inherit; }
-  /* the hover note after the author's name: its asterisk kept, its text a
-     small line beneath, as the page's note box cannot be shown */
-  .hover-note-mark { margin-left: 1pt; font-size: 0.8em; vertical-align: super; line-height: 0; color: #8dd9aa; }
-  .hover-note-text { display: block; margin-top: 4pt; font-size: 8pt; color: #b7bdae; }
-  .hover-note-text::before { content: '*'; color: #8dd9aa; }
+  /* (the hover note after the author's name is for the page alone) */
+  .hover-note { display: none; }
   /* (the status on the author line is for the page alone) */
   .article-status, .article-status-sep { display: none; }
   h1 { margin: 0 0 22pt; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.025em; font-size: 36pt; line-height: 1; }
