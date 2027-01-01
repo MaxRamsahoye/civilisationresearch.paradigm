@@ -93,13 +93,13 @@ const CSS = `
   .band-page a { color: inherit; text-decoration: underline; text-underline-offset: 2pt; }
   /* (the contents are links, but read as a plain list) */
   .band-page #contents a { text-decoration: none; }
-  .band-page #contents .live-list.contents-after { columns: 1; margin-top: 7pt; }
+  .band-page #contents .live-list.contents-after { columns: 1; margin-top: 10pt; }
   /* the article's own text size */
   .band-page { font-size: 13.5pt; line-height: 1.42; }
   .band-page h2 { font-size: 20pt; margin-bottom: 9pt; }
   .band-page p { margin-bottom: 9pt; }
   .band-page section + section { margin-top: 20pt; }
-  .band-page #structure + #contents { margin-top: 16pt; }
+  .band-page #structure + #contents { margin-top: 24pt; }
   .band-page h2 { margin-top: 0; }
   .band-page p + h2 { margin-top: 18pt; }
   .band-page section > :last-child { margin-bottom: 0; }
@@ -110,8 +110,8 @@ const CSS = `
      a band across it, and what follows sits below it rather than centred */
   .band-page:has(> section.band-alt:first-child) { justify-content: flex-start; }
   /* (up by the page's own padding only, so as not to reach back onto the page before) */
-  .band-page > section.band-alt:first-child { margin-top: -10mm; padding-top: 16mm; padding-bottom: 9mm; }
-  .band-page section.band-alt + section { margin-top: 16pt; }
+  .band-page > section.band-alt:first-child { margin-top: -10mm; padding-top: 22mm; padding-bottom: 14mm; }
+  .band-page section.band-alt + section { margin-top: 24pt; }
   /* the article proper starts on a page of its own */
   .article-start { break-before: page; }
   .article-start > h2:first-child { margin-top: 0; }
@@ -122,13 +122,10 @@ const CSS = `
   .live-sub { margin: 4pt 0 0; }
   .live-sub li::before { content: '\\25CB\\00a0\\00a0'; font-size: 0.75em; vertical-align: 0.1em; }
   #contents .live-list:not(.live-sub) { font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5pt; }
-  /* the Contents on a page of its own (with the Structure), down a single column */
-  #contents .live-list:not(.live-sub) { columns: 1; font-size: 12.5pt; }
-  #contents .live-list:not(.live-sub) > li { margin-bottom: 7pt; }
-  #contents .live-sub { margin-top: 4pt; }
-  #contents .live-sub li { margin-bottom: 2pt; }
+  /* the Contents in three columns, a group to each, as on the site */
+  #contents .live-list:not(.live-sub) { columns: 3; column-gap: 8mm; }
   #contents .live-list:not(.live-sub) > li { break-inside: avoid; }
-  #contents .live-sub { font-size: 10.5pt; }
+  #contents .live-sub { font-size: 9pt; }
   hr { border: 0; border-top: 0.75pt solid #999; margin: 16pt 0; }
   /* See also lines in IBM Plex Sans */
   p.see-also { font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; }
