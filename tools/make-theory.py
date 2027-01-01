@@ -66,24 +66,29 @@ extra = """
     .th-lead p { color: var(--canvas-ink); }
     .th-entry { margin: 36px 0 0; }
     /* the panel beneath the diagram: the quadrant hovered (or tapped, or
-       focused) shows its entry, systems theory to begin with; the entries
-       share one place, so the panel keeps the height of the longest */
-    .th-panel.js {
-      display: grid;
-      margin-top: 8px;
+       focused) shows its entry, the definition (the centre's) to begin
+       with; the panel takes the length of the entry shown, and the
+       quadrants' light green across the diagram's width, its text kept to
+       the reading column */
+    .th-panel {
+      --quad-w: min(1000px, 100vw - 48px);
+      width: var(--quad-w);
+      box-sizing: border-box;
+      margin: 56px 0 0 calc(50% - var(--quad-w) / 2);
+      padding: 40px max(22px, (var(--quad-w) - 760px) / 2) 44px;
+      background: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg));
     }
+    .th-panel .th-entry:first-child { margin-top: 0; }
     .th-panel.js .th-entry {
-      grid-area: 1 / 1;
+      display: none;
       margin: 0;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0s linear 0.25s;
     }
     .th-panel.js .th-entry.is-active {
-      opacity: 1;
-      visibility: visible;
-      transition: opacity 0.25s ease;
+      display: block;
+      animation: th-in 0.25s ease;
     }
+    .th-panel .th-entry > :last-child { margin-bottom: 0; }
+    @keyframes th-in { from { opacity: 0; } to { opacity: 1; } }
     .th-q.is-active { background: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
     .th-q-core.is-active { --canvas-bg-core: color-mix(in srgb, var(--link-blue) 8%, var(--canvas-bg)); }
     .th-lead { border-top: 1px solid color-mix(in srgb, var(--link-blue) 35%, transparent); padding-top: 32px; }
